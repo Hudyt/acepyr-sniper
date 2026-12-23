@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Acepyr Quant Sniper v2.5.1</title>
+<style>
+  :root{--bg:#080c14;--card:#111827;--card2:#182235;--border:#26334d;--text:#f1f5f9;--muted:#94a3b8;--green:#10b981;--green-bg:rgba(16,185,129,.14);--red:#ef4444;--red-bg:rgba(239,68,68,.14);--amber:#f59e0b;--amber-bg:rgba(245,158,11,.14);--blue:#3b82f6;--blue-bg:rgba(59,130,246,.15);--purple:#a855f7}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:13.5px;line-height:1.45;padding-bottom:44px}
+  .container{max-width:560px;margin:0 auto;padding:10px 12px}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 10px;border-bottom:1px solid var(--border);margin-bottom:10px}
+  .brand{font-weight:900;font-size:15px;display:flex;align-items:center;gap:6px}
+  .badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+  .badge.live{color:var(--green);border-color:rgba(16,185,129,.45);background:var(--green-bg)}
+  .badge.warn{color:var(--amber);border-color:rgba(245,158,11,.45);background:var(--amber-bg)}
+  .badge.err{color:var(--red);border-color:rgba(239,68,68,.45);background:var(--red-bg)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+  .tab-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:8px 4px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
+  .tab-btn.active{background:var(--blue-bg);border-color:var(--blue);color:#fff}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:11px;margin-bottom:10px}
+  .section-title{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .chip-group{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+  .chip{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:5px 9px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer}
+  .chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .paste-box{display:flex;gap:6px;margin-bottom:10px}
+  .btn-paste{flex:1;background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(59,130,246,.22));border:1px solid rgba(168,85,247,.5);color:#e9d5ff;padding:9px 10px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer}
+  .btn-mini{background:var(--blue-bg);border:1px solid rgba(59,130,246,.4);color:#93c5fd;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:700;cursor:pointer}
+  .price-banner{display:grid;grid-template-columns:1.1fr .9fr;gap:8px;background:var(--card2);border-radius:10px;padding:10px;margin-bottom:8px}
+  .metric-label{font-size:10.5px;color:var(--muted);font-weight:600}
+  .metric-val{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+  .metric-sub{font-size:11px;font-weight:700;margin-top:2px}
+  .up{color:var(--green)}.down{color:var(--red)}
+  .flow-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+  .flow-item{background:#0d1320;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center}
+  .flow-item span{display:block;font-size:10px;color:var(--muted)}.flow-item b{font-size:12px;font-variant-numeric:tabular-nums}
+  canvas#spark{width:100%;height:84px;display:block;border-radius:8px;background:#0a0f1a;border:1px solid var(--border);margin-bottom:8px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .field{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.field label{font-size:10.5px;color:var(--muted);font-weight:700}
+  input,textarea{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 9px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;outline:none}
+  input:focus,textarea:focus{border-color:var(--blue)}
+  .step-wrap{display:flex;align-items:center;gap:3px}
+  .step-btn{background:#233048;border:1px solid var(--border);color:#fff;width:30px;height:34px;border-radius:7px;font-weight:800;font-size:15px;cursor:pointer;flex-shrink:0}
+  .book-mirror{display:flex;justify-content:space-between;align-items:center;background:#0d1320;border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:11px;color:var(--muted)}
+  .verdict-box{border-radius:13px;padding:13px;margin-bottom:10px;border:1.5px solid var(--border)}
+  .verdict-box.yes{background:linear-gradient(135deg,rgba(16,185,129,.18),#111827);border-color:var(--green)}
+  .verdict-box.no{background:linear-gradient(135deg,rgba(239,68,68,.18),#111827);border-color:var(--red)}
+  .verdict-box.skip{background:linear-gradient(135deg,rgba(245,158,11,.13),#111827);border-color:var(--amber)}
+  .verdict-head{font-size:17px;font-weight:900;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .grade-pill{font-size:10.5px;padding:3px 9px;border-radius:999px;font-weight:800;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+  .basis-alert{background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.5);color:#f3e8ff;border-radius:8px;padding:7px 9px;font-size:11.5px;margin-bottom:8px;font-weight:700}
+  .entry-highlight{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px;margin:8px 0}
+  .entry-price-big{font-size:20px;font-weight:900;color:#fde047;font-variant-numeric:tabular-nums}
+  .reason-box{background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px 10px;margin-top:8px;font-size:12px}
+  .reason-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#93c5fd;margin-bottom:5px}
+  .reason-box ul{margin:0;padding-left:16px}.reason-box li{margin-bottom:4px;color:#e2e8f0}
+  .prob-bar-wrap{margin:8px 0}.prob-labels{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;margin-bottom:4px}
+  .prob-bar{height:9px;background:var(--red);border-radius:999px;overflow:hidden}.prob-fill{height:100%;background:var(--green);transition:width .25s ease}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left;color:var(--muted)}
+  .note{font-size:11px;color:var(--muted)}.hidden{display:none}
+  .btn-log{padding:6px 10px;border-radius:8px;border:1px solid var(--border);font-weight:700;font-size:11.5px;cursor:pointer;background:var(--card2);color:var(--text)}
+  .chk-row{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:6px}.chk-row input{width:auto}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">🎯 ACEPYR SNIPER <span class="badge" style="color:#93c5fd">v2.5.1</span> <span class="badge" id="windowBadge">--</span></div>
+    <div class="badge" id="connBadge">Đang khởi động...</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('live')">⚡ Live 1h/6h</button>
+    <button class="tab-btn" onclick="switchTab('event')">🧠 Event/Meta</button>
+    <button class="tab-btn" onclick="switchTab('stats')">📈 Thống Kê</button>
+  </div>
+  <div id="tab-live">
+    <div class="paste-box">
+      <button class="btn-paste" onclick="togglePasteModal()">📋 Dán nhanh từ Acepyr (Auto Bid/Ask/Spread/Vốn)</button>
+      <button class="btn-mini" onclick="refreshAssetData()" style="padding:0 12px;border-radius:10px">↻</button>
+    </div>
+    <div id="pasteStatus" class="note hidden" style="margin:-4px 0 8px;color:#c4b5fd;font-weight:700"></div>
+    <div id="pasteModal" class="card hidden" style="border-color:var(--purple)">
+      <div class="section-title"><span>Dán nội dung trang Acepyr</span><button class="btn-mini" onclick="togglePasteModal()">Đóng</button></div>
+      <textarea id="rawAcepyrText" rows="4" placeholder="Chọn tất cả -> Sao chép trên Acepyr rồi dán vào đây..."></textarea>
+      <label class="chk-row"><input type="checkbox" id="lockAssetOnPaste" /> Giữ nguyên mã đang chọn (không tự đổi mã)</label>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn-paste" onclick="parseAcepyrText()">⚡ Tự động điền tất cả</button>
+        <button class="btn-mini" onclick="pasteFromClipboard()">Lấy Clipboard</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span>1. Chọn Thị Trường (Real-time)</span><span id="altFeedWrap"></span></div>
+      <div class="chip-group" id="chips-1h"></div>
+      <div class="chip-group" id="chips-6h"></div>
+      <div class="price-banner">
+        <div>
+          <div class="metric-label">GIÁ THẬT (<span id="sourceLabel">--</span>)</div>
+          <div class="metric-val" id="spotDisplay">--</div>
+          <div class="metric-sub" id="distDisplay">Đang tải...</div>
+        </div>
+        <div style="text-align:right">
+          <div class="metric-label">ĐÓNG CỬA SỔ UTC</div>
+          <div class="metric-val" id="countdownDisplay">--:--:--</div>
+          <div class="metric-sub" id="boundaryHint" style="color:var(--muted)">--</div>
+        </div>
+      </div>
+      <div class="flow-strip">
+        <div class="flow-item"><span>Biến động σ(1h)</span><b id="fVol">--</b></div>
+        <div class="flow-item"><span>Lực Mua Chủ Động</span><b id="fBuy">--</b></div>
+        <div class="flow-item"><span>RSI (5m)</span><b id="fRsi">--</b></div>
+        <div class="flow-item"><span>So với VWAP</span><b id="fVwap">--</b></div>
+      </div>
+      <canvas id="spark" width="520" height="84"></canvas>
+      <div class="grid-3">
+        <div class="field"><label>Target ($) <button class="btn-mini" onclick="useBoundary('prevClose')">Last</button> <button class="btn-mini" onclick="useBoundary('open')">Open</button></label><input type="number" step="any" id="targetInput" oninput="recompute()" placeholder="Tự động..." /></div>
+        <div class="field"><label>Ticker Acepyr ($)</label><input type="number" step="any" id="acepyrTickerInput" oninput="recompute()" placeholder="Nếu có" /></div>
+        <div class="field"><label>Phút còn <button class="btn-mini" onclick="syncWindowTime()">Sync</button></label><input type="number" step="0.5" id="minsInput" oninput="recompute()" /></div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Tin Kinh tế / Chính trị (<span id="macroLabel">0% Trung tính</span>)</label>
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:var(--red)">-6%</span><input type="range" min="-6" max="6" step="0.5" value="0" id="macroSlider" oninput="updateMacroLabel();recompute()" style="padding:0;height:6px;accent-color:var(--blue)" /><span style="font-size:11px;color:var(--green)">+6%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span>2. Sổ Lệnh Trên Acepyr & Vốn</span><span class="badge" id="spreadBadge">Spread: --</span></div>
+      <div class="grid-3">
+        <div class="field"><label>YES Bid $</label><div class="step-wrap"><button class="step-btn" onclick="stepVal('yesBid',-0.01)">-</button><input type="number" step="0.01" min="0.01" max="0.98" value="0.49" id="yesBid" oninput="recompute()" /><button class="step-btn" onclick="stepVal('yesBid',0.01)">+</button></div></div>
+        <div class="field"><label>YES Ask $</label><div class="step-wrap"><button class="step-btn" onclick="stepVal('yesAsk',-0.01)">-</button><input type="number" step="0.01" min="0.02" max="0.99" value="0.52" id="yesAsk" oninput="recompute()" /><button class="step-btn" onclick="stepVal('yesAsk',0.01)">+</button></div></div>
+        <div class="field"><label>Vốn ($)</label><input type="number" step="any" min="1" value="50" id="bankrollInput" oninput="saveBankroll();recompute()" /></div>
+      </div>
+      <div class="book-mirror" id="bookMirror"><span>NO (DOWN): Bid -- | Ask --</span></div>
+    </div>
+    <div id="verdictLive" class="verdict-box skip"></div>
+    <div class="card">
+      <div class="section-title"><span>3. Ma Trận Định Lượng & Nhật Ký</span><div style="display:flex;gap:5px"><button class="btn-log" onclick="logTradeResult(true)" style="color:var(--green)">+ THẮNG</button><button class="btn-log" onclick="logTradeResult(false)" style="color:var(--red)">+ THUA</button></div></div>
+      <table id="quantTable"></table>
+      <div class="note" style="margin-top:8px">Nhập tay Giá thật (nếu bị chặn): <input type="number" step="any" id="manualSpotInput" placeholder="Trống nếu đang LIVE" oninput="applyManualSpot()" style="width:140px;display:inline-block;padding:4px 7px;font-size:12px;margin-left:4px" /></div>
+    </div>
+  </div>
+  <div id="tab-event" class="hidden">
+    <div class="card">
+      <div class="section-title">Máy Tính +EV Cho Kèo Sự Kiện / Meta-Market</div>
+      <div class="field"><label>Xác suất thực ước tính cho YES (%)</label><input type="number" step="0.5" min="1" max="99" value="65" id="evTrueProb" oninput="recomputeEvent()" /></div>
+      <div class="grid-3">
+        <div class="field"><label>YES Bid ($)</label><input type="number" step="0.01" min="0.01" max="0.98" value="0.54" id="evBid" oninput="recomputeEvent()" /></div>
+        <div class="field"><label>YES Ask ($)</label><input type="number" step="0.01" min="0.02" max="0.99" value="0.58" id="evAsk" oninput="recomputeEvent()" /></div>
+        <div class="field"><label>Vốn ($)</label><input type="number" step="any" min="1" value="50" id="evBankroll" oninput="recomputeEvent()" /></div>
+      </div>
+    </div>
+    <div id="verdictEvent" class="verdict-box skip"></div>
+  </div>
+  <div id="tab-stats" class="hidden">
+    <div class="card">
+      <div class="section-title"><span>Nhật Ký Kiểm Chứng Winrate</span><button class="btn-mini" onclick="clearStats()">Xóa</button></div>
+      <div id="statsSummary" style="margin-bottom:10px"></div>
+      <table id="statsTable"></table>
+    </div>
+  </div>
+</div>
+<script>
+window.onerror=function(m,u,l){var b=document.getElementById('connBadge');if(b){b.textContent='⚠️ LỖI DÒNG '+l;b.className='badge err';}var v=document.getElementById('verdictLive');if(v)v.innerHTML='<b>Lỗi JS dòng '+l+':</b> '+m;};
+</script>
+<script>
+const ASSETS=[
+  {id:'BTC',tf:1,aliases:['BTC','BITCOIN'],primary:'binSpot',binSpot:'BTCUSDT',okx:'BTC-USDT',bybitSpot:'BTCUSDT',defVol:.0045},
+  {id:'ETH',tf:1,aliases:['ETH','ETHEREUM'],primary:'binSpot',binSpot:'ETHUSDT',okx:'ETH-USDT',bybitSpot:'ETHUSDT',defVol:.0055},
+  {id:'SOL',tf:1,aliases:['SOL','SOLANA'],primary:'binSpot',binSpot:'SOLUSDT',okx:'SOL-USDT',bybitSpot:'SOLUSDT',defVol:.008},
+  {id:'XRP',tf:1,aliases:['XRP','RIPPLE'],primary:'binSpot',binSpot:'XRPUSDT',okx:'XRP-USDT',bybitSpot:'XRPUSDT',defVol:.0075},
+  {id:'BNB',tf:1,aliases:['BNB'],primary:'binSpot',binSpot:'BNBUSDT',okx:'BNB-USDT',bybitSpot:'BNBUSDT',defVol:.005},
+  {id:'HYPE',tf:1,aliases:['HYPE','HYPERLIQUID'],primary:'okx',okx:'HYPE-USDT',binPerp:'HYPEUSDT',bybitLinear:'HYPEUSDT',defVol:.01},
+  {id:'NVDA',tf:1,aliases:['NVDA','NVIDIA'],primary:'binPerp',binPerp:'NVDAUSDT',okx:'NVDA-USDT-SWAP',bybitLinear:'NVDAUSDT',defVol:.0055},
+  {id:'SPCX',tf:1,aliases:['SPCX','SPACEX'],primary:'binPerp',binPerp:'SPCXUSDT',okx:'SPCX-USDT-SWAP',defVol:.007},
+  {id:'COIN',tf:1,aliases:['COIN','COINBASE'],primary:'binPerp',binPerp:'COINUSDT',okx:'COIN-USDT-SWAP',bybitLinear:'COINUSDT',defVol:.0075},
+  {id:'HOOD',tf:1,aliases:['HOOD','ROBINHOOD'],primary:'binPerp',binPerp:'HOODUSDT',okx:'HOOD-USDT-SWAP',bybitLinear:'HOODUSDT',defVol:.0075},
+  {id:'GOLD',tf:6,aliases:['GOLD','XAUT','VÀNG','VANG'],primary:'binSpot',binSpot:'XAUTUSDT',binPerp:'XAUTUSDT',okx:'XAU-USDT-SWAP',bybitLinear:'XAUTUSDT',defVol:.002},
+  {id:'SILVER',tf:6,aliases:['SILVER','XAG','BẠC','BAC'],primary:'okx',okx:'XAG-USDT-SWAP',binPerp:'XAGUSDT',defVol:.0045},
+  {id:'OIL',tf:6,aliases:['OIL','WTI','DẦU','DAU'],primary:'okx',okx:'CL-USDT-SWAP',binPerp:'CLUSDT',defVol:.0048},
+  {id:'TSLA',tf:6,aliases:['TSLA','TESLA'],primary:'binPerp',binPerp:'TSLAUSDT',okx:'TSLA-USDT-SWAP',bybitLinear:'TSLAUSDT',defVol:.0065},
+  {id:'SPY',tf:6,aliases:['SPY','S&P'],primary:'binPerp',binPerp:'SPYUSDT',okx:'SPY-USDT-SWAP',defVol:.0025},
+  {id:'META',tf:6,aliases:['META'],primary:'binPerp',binPerp:'METAUSDT',okx:'META-USDT-SWAP',defVol:.005},
+  {id:'PLTR',tf:6,aliases:['PLTR','PALANTIR'],primary:'binPerp',binPerp:'PLTRUSDT',okx:'PLTR-USDT-SWAP',defVol:.0075},
+  {id:'QQQ',tf:6,aliases:['QQQ','NASDAQ'],primary:'binPerp',binPerp:'QQQUSDT',okx:'QQQ-USDT-SWAP',defVol:.0032},
+  {id:'SOXL',tf:6,aliases:['SOXL'],primary:'binPerp',binPerp:'SOXLUSDT',okx:'SOXL-USDT-SWAP',defVol:.011},
+  {id:'SKHY',tf:6,aliases:['SKHY','HYNIX'],primary:'binPerp',binPerp:'SKHYUSDT',okx:'SKHY-USDT-SWAP',defVol:.0065}
+];
+let state={asset:ASSETS[0],spot:null,prevCloseBoundary:null,openBoundary:null,candles5m:[],sigma1h:.0045,takerBuyPct:50,rsi5m:50,vwapDistPct:0,flowBias:0,ws:null,wsSession:0,loadSession:0,pollTimer:null,activeSource:'--',manualSpot:null,lastVerdict:null,okxTradeBuyVol:0,okxTradeTotVol:0};
+
+function normCDF(x){const a1=.254829592,a2=-.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=.3275911,s=x<0?-1:1,ax=Math.abs(x)/Math.SQRT2,t=1/(1+p*ax);return .5*(1+s*(1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-ax*ax)));}
+function takerFeeRate(p){return .032*p*(1-p);}
+function makerRebateRate(p){return .02*p*(1-p);}
+function calcSideMetrics(pTrue,bid,ask,bankroll){
+  const spread=Math.max(0,+(ask-bid).toFixed(2)),makerPrice=spread>=.02?Math.min(.98,+(bid+.01).toFixed(2)):bid,makerRebate=makerRebateRate(makerPrice),makerNet=makerPrice*(1-makerRebate),makerEdge=pTrue-makerNet,makerEV=(pTrue-makerNet)/makerNet,makerQKelly=makerNet<1?Math.min(.1,.25*Math.max(0,(pTrue-makerNet)/(1-makerNet))):0;
+  const takerFee=takerFeeRate(ask),takerNet=ask*(1+takerFee),takerEdge=pTrue-takerNet,takerEV=(pTrue-takerNet)/takerNet,takerQKelly=takerNet<1?Math.min(.1,.25*Math.max(0,(pTrue-takerNet)/(1-takerNet))):0;
+  const rawSafe=Math.max(.01,pTrue-.04),safeLimitPrice=Math.min(.98,Math.max(.01,Math.floor((rawSafe/(1-makerRebateRate(rawSafe)))*100)/100)),safeNet=safeLimitPrice*(1-makerRebateRate(safeLimitPrice)),safeEV=(pTrue-safeNet)/safeNet,safeQKelly=safeNet<1?Math.min(.1,.25*Math.max(0,(pTrue-safeNet)/(1-safeNet))):0;
+  return{bid,ask,spread,makerPrice,makerRebate,makerNet,makerEdge,makerEV,makerSizeUSD:bankroll*makerQKelly,makerPct:makerQKelly*100,takerFee,takerNet,takerEdge,takerEV,takerSizeUSD:bankroll*takerQKelly,takerPct:takerQKelly*100,safeLimitPrice,safeEV,safeSizeUSD:bankroll*safeQKelly,safePct:safeQKelly*100,maxChase:Math.max(.01,+(pTrue-.035).toFixed(2))};
+}
+function getCurrentWindowBounds(tf){const n=Date.now(),b=tf*3600000,s=Math.floor(n/b)*b;return{startMs:s,endMs:s+b,minsLeft:Math.max(.1,(s+b-n)/60000)};}
+function formatHMS(ms){const s=Math.max(0,Math.floor(ms/1000));return[Math.floor(s/3600),Math.floor((s%3600)/60),s%60].map(v=>String(v).padStart(2,'0')).join(':');}
+function syncWindowTime(){document.getElementById('minsInput').value=getCurrentWindowBounds(state.asset.tf).minsLeft.toFixed(1);recompute();}
+
+async function fetchJSON(url,ms=5000,proxy=false){
+  const go=async u=>{const c=new AbortController(),id=setTimeout(()=>c.abort(),ms),r=await fetch(u,{signal:c.signal});clearTimeout(id);if(!r.ok)throw Error(r.status);return r.json();};
+  try{return await go(url);}catch(e){if(!proxy)throw e;return go('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url));}
+}
+async function fetchBinSpot(sym){const raw=await fetchJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=5m&limit=96`);const c5=raw.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5],buyV:+k[9]}));return{c5,spot:c5.length?c5[c5.length-1].c:null};}
+async function fetchBinPerp(sym){const raw=await fetchJSON(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=5m&limit=96`,5000,true);const c5=raw.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5],buyV:+k[9]}));return{c5,spot:c5.length?c5[c5.length-1].c:null};}
+async function fetchOKX(inst){const res=await fetchJSON(`https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=5m&limit=96`,5500,true);const c5=(res.data||[]).reverse().map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5],buyV:null}));return{c5,spot:c5.length?c5[c5.length-1].c:null};}
+async function fetchBybit(sym,cat){const res=await fetchJSON(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${sym}&interval=5&limit=96`,5000,true);const c5=(res.result?.list||[]).reverse().map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5],buyV:null}));return{c5,spot:c5.length?c5[c5.length-1].c:null};}
+
+async function pollTickerOnce(a,k){
+  try{
+    if(k==='binSpot'&&a.binSpot){const t=await fetchJSON(`https://data-api.binance.vision/api/v3/ticker/price?symbol=${a.binSpot}`,3500);if(t.price)updateLiveSpot(+t.price);}
+    else if(k==='binPerp'&&a.binPerp){const t=await fetchJSON(`https://fapi.binance.com/fapi/v1/ticker/price?symbol=${a.binPerp}`,3500,true);if(t.price)updateLiveSpot(+t.price);}
+    else if(a.okx){const t=await fetchJSON(`https://www.okx.com/api/v5/market/ticker?instId=${a.okx}`,3500,true);if(t.data?.[0]?.last)updateLiveSpot(+t.data[0].last);}
+  }catch(e){}
+}
+function startRestPolling(a,k){
+  if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null;}
+  const sess=state.wsSession;
+  state.pollTimer=setInterval(()=>{if(sess===state.wsSession&&state.manualSpot===null)pollTickerOnce(a,k);},4000);
+}
+async function loadAssetMarketData(a,force=null){
+  const{startMs}=getCurrentWindowBounds(a.tf),q=[];
+  if(force==='binPerp'&&a.binPerp)q.push({k:'binPerp',n:`Binance Perp (${a.binPerp})`,fn:()=>fetchBinPerp(a.binPerp)});
+  if(a.primary==='binSpot'&&a.binSpot)q.push({k:'binSpot',n:`Binance Spot (${a.binSpot})`,fn:()=>fetchBinSpot(a.binSpot)});
+  if(a.primary==='binPerp'&&a.binPerp)q.push({k:'binPerp',n:`Binance Perp (${a.binPerp})`,fn:()=>fetchBinPerp(a.binPerp)});
+  if(a.okx)q.push({k:'okx',n:`OKX (${a.okx})`,fn:()=>fetchOKX(a.okx)});
+  if(a.binPerp&&a.primary!=='binPerp')q.push({k:'binPerp',n:`Binance Perp (${a.binPerp})`,fn:()=>fetchBinPerp(a.binPerp)});
+  if(a.bybitSpot)q.push({k:'bybitSpot',n:`Bybit (${a.bybitSpot})`,fn:()=>fetchBybit(a.bybitSpot,'spot')});
+  if(a.bybitLinear)q.push({k:'bybitLinear',n:`Bybit Perp (${a.bybitLinear})`,fn:()=>fetchBybit(a.bybitLinear,'linear')});
+  for(const s of q){try{const d=await s.fn();if(d&&d.c5.length>=10)return{...d,srcKey:s.k,srcName:s.n,startMs};}catch(e){}}
+  return{c5:[],spot:null,srcKey:a.primary,srcName:'Đang kết nối...',startMs};
+}
+function connectWebSocket(a,k){
+  if(state.ws){try{state.ws.close();}catch(e){}state.ws=null;}
+  if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null;}
+  const sess=++state.wsSession,badge=document.getElementById('connBadge');
+  let url='',mode='';
+  if(k==='binSpot'&&a.binSpot){url=`wss://data-stream.binance.vision/ws/${a.binSpot.toLowerCase()}@trade`;mode='bin';}
+  else if(k==='binPerp'&&a.binPerp){url=`wss://fstream.binance.com/ws/${a.binPerp.toLowerCase()}@aggTrade`;mode='bin';}
+  else if(a.okx){url='wss://ws.okx.com:8443/ws/v5/public';mode='okx';}
+  else if(a.binPerp){url=`wss://fstream.binance.com/ws/${a.binPerp.toLowerCase()}@aggTrade`;mode='bin';}
+  if(!url){badge.textContent=state.spot?'🟡 AUTO 4S':'🔴 OFFLINE';badge.className=state.spot?'badge warn':'badge err';startRestPolling(a,k);return;}
+  let opened=false;
+  setTimeout(()=>{if(sess===state.wsSession&&!opened){badge.textContent=state.spot?'🟡 AUTO 4S':'🔴 ĐANG THỬ...';badge.className='badge warn';startRestPolling(a,k);}},3200);
+  try{
+    const ws=new WebSocket(url);state.ws=ws;
+    ws.onopen=()=>{if(sess!==state.wsSession)return ws.close();opened=true;if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null;}badge.textContent='🟢 LIVE TỪNG GIÂY';badge.className='badge live';if(mode==='okx')ws.send(JSON.stringify({op:'subscribe',args:[{channel:'tickers',instId:a.okx},{channel:'trades',instId:a.okx}]}));};
+    ws.onmessage=e=>{
+      if(sess!==state.wsSession||state.manualSpot!==null)return;
+      try{
+        const m=JSON.parse(e.data);
+        if(mode==='bin'&&m.p)updateLiveSpot(+m.p);
+        else if(mode==='okx'&&m.data?.length){
+          if(m.arg?.channel==='tickers'&&m.data[0].last)updateLiveSpot(+m.data[0].last);
+          if(m.arg?.channel==='trades'){m.data.forEach(tr=>{const sz=+tr.sz||0;state.okxTradeTotVol+=sz;if(tr.side==='buy')state.okxTradeBuyVol+=sz;if(tr.px)updateLiveSpot(+tr.px);});if(state.okxTradeTotVol>0)state.takerBuyPct=(state.okxTradeBuyVol/state.okxTradeTotVol)*100;}
+        }
+      }catch(x){}
+    };
+    ws.onerror=()=>{if(sess!==state.wsSession)return;badge.textContent=state.spot?'🟡 AUTO 4S':'🔴 BỊ CHẶN';badge.className=state.spot?'badge warn':'badge err';startRestPolling(a,k);};
+  }catch(e){startRestPolling(a,k);}
+}
+function updateLiveSpot(p){if(!p||isNaN(p))return;state.spot=p;if(state.candles5m.length)state.candles5m[state.candles5m.length-1].c=p;recompute();}
+
+function computeQuantSignals(c5,defVol){
+  if(!c5||c5.length<20)return{sigma1h:defVol,rsi5m:50,takerBuyPct:50,vwapDistPct:0,flowBias:0};
+  const cl=c5.map(c=>c.c),rets=[];for(let i=1;i<cl.length;i++)rets.push(Math.log(cl[i]/cl[i-1]));
+  let ew=rets[0]*rets[0];for(let i=1;i<rets.length;i++)ew=.9*ew+.1*rets[i]*rets[i];
+  const fv=rets.reduce((a,r)=>a+r*r,0)/rets.length,sigma1h=Math.max(defVol*.4,Math.min(defVol*4,Math.sqrt(.65*ew+.35*fv)*Math.sqrt(12)));
+  let buyPct=50;const rec=c5.slice(-4);if(rec[0].buyV!==null){let b=0,t=0;rec.forEach(k=>{b+=k.buyV||0;t+=k.v||0;});if(t>0)buyPct=b/t*100;}
+  let g=0,l=0;for(let i=cl.length-14;i<cl.length;i++){const d=cl[i]-cl[i-1];if(d>0)g+=d;else l-=d;}
+  const rsi5m=100-(100/(1+(l===0?100:g/l)));
+  let pv=0,tv=0;c5.slice(-24).forEach(k=>{pv+=((k.h+k.l+k.c)/3)*(k.v||1);tv+=k.v||1;});
+  const vw=tv>0?pv/tv:cl[cl.length-1],vwapDistPct=((cl[cl.length-1]-vw)/vw)*100;
+  let fb=((buyPct-50)/50)*.03;
+  if(rsi5m>78&&vwapDistPct>.3)fb-=.025;else if(rsi5m<22&&vwapDistPct<-.3)fb+=.025;else fb+=Math.max(-.02,Math.min(.02,vwapDistPct*.04));
+  return{sigma1h,rsi5m,takerBuyPct:buyPct,vwapDistPct,flowBias:Math.max(-.055,Math.min(.055,fb))};
+}
+function drawSparkline(c5,target){
+  const cvs=document.getElementById('spark'),ctx=cvs.getContext('2d'),W=cvs.width,H=cvs.height;ctx.clearRect(0,0,W,H);if(!c5.length)return;
+  const pts=c5.slice(-60).map(c=>c.c),vals=target?[...pts,target]:pts,min=Math.min(...vals)*.9996,max=Math.max(...vals)*1.0004,sp=max-min||1,yOf=v=>H-8-((v-min)/sp)*(H-16);
+  if(target){const ty=yOf(target);ctx.strokeStyle='rgba(245,158,11,.75)';ctx.setLineDash([4,4]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,ty);ctx.lineTo(W,ty);ctx.stroke();ctx.setLineDash([]);}
+  ctx.strokeStyle=(!target||pts[pts.length-1]>=target)?'#10b981':'#ef4444';ctx.lineWidth=2;ctx.beginPath();
+  pts.forEach((v,i)=>{const x=(i/(pts.length-1))*(W-10)+5,y=yOf(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();
+}
+function fmtP(p){if(p===null||isNaN(p))return'--';return p>=1000?'$'+p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'$'+p.toFixed(p>=10?2:4);}
+
+function buildReasonsLive({spot,target,diffPct,minsLeft,zScore,pUp,pDown,macroTilt,acepyrTick,favoredSide,best,canEnterNow,useTaker}){
+  const absZ=Math.abs(zScore),pFav=favoredSide==='YES'?pUp:pDown,sideLbl=favoredSide==='YES'?'YES (UP)':'NO (DOWN)';
+  const dirText=diffPct>=0?`cao hơn Target <b>+${diffPct.toFixed(3)}%</b> (phe UP)`:`thấp hơn Target <b>${diffPct.toFixed(3)}%</b> (phe DOWN)`;
+  const zText=absZ>=1.1?`Khoảng cách an toàn (|Z|=<b>${absZ.toFixed(2)}</b>) trong <b>${minsLeft.toFixed(0)} phút</b> còn lại, rất khó đảo chiều.`:(absZ>=.45?`Lợi thế vừa phải (|Z|=<b>${absZ.toFixed(2)}</b>) với <b>${minsLeft.toFixed(0)} phút</b> còn lại.`:`Quá sát Target (|Z|=<b>${absZ.toFixed(2)}</b>) so với <b>${minsLeft.toFixed(0)} phút</b> còn lại — vùng nhiễu 50/50.`);
+  const fDir=state.flowBias>.005?'ủng hộ tăng (YES)':(state.flowBias<-.005?'ủng hộ giảm (NO)':'trung tính');
+  const rsiNote=state.rsi5m>76?` RSI(5m) quá mua (${state.rsi5m.toFixed(0)}), dễ lùi nhẹ.`:(state.rsi5m<24?` RSI(5m) quá bán (${state.rsi5m.toFixed(0)}), dễ hồi nhẹ.`:'');
+  const basisNote=(!isNaN(acepyrTick)&&acepyrTick>0&&Math.abs((acepyrTick-spot)/spot)>.0005)?` Ticker Acepyr (${fmtP(acepyrTick)}) đang lệch sàn chốt (${fmtP(spot)}).`:'';
+  const macroNote=macroTilt!==0?` Tin vĩ mô chỉnh <b>${macroTilt>0?'+':''}${(macroTilt*100).toFixed(1)}%</b>.`:'';
+  const whyOutcome=[
+    `<b>Vị thế giá & Thời gian:</b> Giá thật (${fmtP(spot)}) đang ${dirText}. ${zText}`,
+    `<b>Dòng tiền thật:</b> Lực mua chủ động <b>${state.takerBuyPct.toFixed(0)}%</b>, cách VWAP <b>${state.vwapDistPct>=0?'+':''}${state.vwapDistPct.toFixed(2)}%</b> &rarr; dòng tiền ${fDir}.${rsiNote}`,
+    `<b>Định giá Acepyr:</b> Xác suất <b>${sideLbl}</b> thắng là <b>${(pFav*100).toFixed(1)}%</b>, sổ lệnh Acepyr ở <b>$${best.bid.toFixed(2)} / $${best.ask.toFixed(2)}</b>.${basisNote}${macroNote}`
+  ];
+  const whyPrice=[];
+  if(canEnterNow){
+    if(useTaker)whyPrice.push(`<b>Khớp ngay Ask $${best.ask.toFixed(2)}:</b> Chỉ còn <b>${minsLeft.toFixed(1)} phút</b> nên vào nhanh. Sau phí Taker (-${(best.takerFee*100).toFixed(2)}%), Edge vẫn đạt <b>+${(best.takerEdge*100).toFixed(1)}%</b>.`);
+    else if(best.spread>=.02){
+      whyPrice.push(`<b>Đặt Limit $${best.makerPrice.toFixed(2)} (Best Bid $${best.bid.toFixed(2)} + $0.01):</b> Đứng đầu hàng đợi dễ khớp, rẻ hơn Ask ($${best.ask.toFixed(2)}) tới <b>$${(best.ask-best.makerPrice).toFixed(2)}</b>.`);
+      whyPrice.push(`<b>Thưởng Maker Rebate:</b> Miễn phí Taker và cộng thêm <b>+${(best.makerRebate*100).toFixed(2)}%</b> &rarr; EV đạt <b>+${(best.makerEV*100).toFixed(1)}%</b>.`);
+    }else whyPrice.push(`<b>Đặt Limit tại Best Bid $${best.makerPrice.toFixed(2)}:</b> Spread hẹp ($${best.spread.toFixed(2)}), ăn Rebate <b>+${(best.makerRebate*100).toFixed(2)}%</b>, Edge <b>+${(best.makerEdge*100).toFixed(1)}%</b>.`);
+    whyPrice.push(`<b>Giá trần hủy $${best.maxChase.toFixed(2)}:</b> Vượt mức này biên lãi tụt dưới +3.5% &rarr; không mua đuổi.`);
+  }else{
+    whyPrice.push(`<b>Chưa vào giá hiện tại ($${best.makerPrice.toFixed(2)}–$${best.ask.toFixed(2)}):</b> Edge chỉ có <b>${(best.makerEdge*100).toFixed(1)}%</b> (dưới chuẩn +3.5%).`);
+    whyPrice.push(`<b>Đặt chờ tại $${best.safeLimitPrice.toFixed(2)}:</b> Giữ biên an toàn tối thiểu <b>+4.0%</b> + thưởng Maker, giúp EV đạt <b>+${(best.safeEV*100).toFixed(1)}%</b> nếu khớp.`);
+  }
+  return{whyOutcome,whyPrice};
+}
+
+function recompute(){
+  const spot=state.manualSpot!==null?state.manualSpot:state.spot;
+  const target=parseFloat(document.getElementById('targetInput').value);
+  const acepyrTick=parseFloat(document.getElementById('acepyrTickerInput').value);
+  const minsLeft=Math.max(.2,parseFloat(document.getElementById('minsInput').value)||30);
+  const yesBid=Math.min(.98,Math.max(.01,parseFloat(document.getElementById('yesBid').value)||.49));
+  const yesAsk=Math.min(.99,Math.max(yesBid,parseFloat(document.getElementById('yesAsk').value)||.52));
+  const bankroll=Math.max(1,parseFloat(document.getElementById('bankrollInput').value)||50);
+  const macroTilt=(parseFloat(document.getElementById('macroSlider').value)||0)/100;
+  const spread=Math.max(0,+(yesAsk-yesBid).toFixed(2)),noBid=+(1-yesAsk).toFixed(2),noAsk=+(1-yesBid).toFixed(2);
+
+  document.getElementById('sourceLabel').textContent=state.manualSpot!==null?'NHẬP TAY':state.activeSource;
+  document.getElementById('spotDisplay').textContent=fmtP(spot);
+  const spBadge=document.getElementById('spreadBadge');spBadge.textContent=`Spread: $${spread.toFixed(2)}`;spBadge.className='badge '+(spread>=.03?'live':(spread<=.01?'warn':''));
+  document.getElementById('bookMirror').innerHTML=`<span>NO (DOWN): Bid <b>$${noBid.toFixed(2)}</b> | Ask <b>$${noAsk.toFixed(2)}</b></span><span>${spread>=.02?'✅ Nên đặt Limit':'⚡ Spread sát'}</span>`;
+  document.getElementById('fVol').textContent=(state.sigma1h*100).toFixed(2)+'%';
+  document.getElementById('fBuy').innerHTML=`<span class="${state.takerBuyPct>=53?'up':(state.takerBuyPct<=47?'down':'')}">${state.takerBuyPct.toFixed(0)}%</span>`;
+  document.getElementById('fRsi').textContent=state.rsi5m.toFixed(0);
+  document.getElementById('fVwap').innerHTML=`<span class="${state.vwapDistPct>=0?'up':'down'}">${state.vwapDistPct>=0?'+':''}${state.vwapDistPct.toFixed(2)}%</span>`;
+  drawSparkline(state.candles5m,isNaN(target)?null:target);
+
+  const distEl=document.getElementById('distDisplay');
+  if(!spot||isNaN(target)||target<=0){
+    distEl.textContent='Đang lấy Target Price...';distEl.className='metric-sub';
+    document.getElementById('verdictLive').innerHTML=`<div class="verdict-head">⏳ Chờ Target Price của ${state.asset.id}</div><div class="note">Hãy dán text Acepyr hoặc nhập tay Target Price.</div>`;
+    return;
+  }
+  const diff=spot-target,diffPct=(diff/target)*100;
+  distEl.textContent=`${diff>=0?'▲ +':'▼ '}${diff.toFixed(spot>=100?2:4)} (${diffPct>=0?'+':''}${diffPct.toFixed(3)}%)`;
+  distEl.className='metric-sub '+(diff>=0?'up':'down');
+
+  let basisHtml='';
+  if(!isNaN(acepyrTick)&&acepyrTick>0){
+    const wrong=(acepyrTick>target&&spot<target)||(acepyrTick<target&&spot>target);
+    if(wrong)basisHtml=`<div class="basis-alert">🚨 BẪY LỆCH SÀN! Ticker Acepyr (${fmtP(acepyrTick)}) ngược phe sàn chốt thật (${fmtP(spot)})! Đánh theo sàn thật!</div>`;
+    else if(Math.abs((acepyrTick-spot)/spot)>.0008)basisHtml=`<div class="basis-alert">⚠️ Ticker Acepyr lệch ${(acepyrTick-spot)>=0?'+':''}${(acepyrTick-spot).toFixed(2)} so với sàn chốt thật.</div>`;
+  }
+
+  const tH=minsLeft/60,sigT=Math.max(1e-6,state.sigma1h*Math.sqrt(tH)),zScore=Math.log(spot/target)/sigT,d2=(Math.log(spot/target)-.5*state.sigma1h*state.sigma1h*tH)/sigT;
+  const pUp=Math.min(.985,Math.max(.015,normCDF(d2)+state.flowBias+macroTilt)),pDown=1-pUp,absZ=Math.abs(zScore);
+  const mYes=calcSideMetrics(pUp,yesBid,yesAsk,bankroll),mNo=calcSideMetrics(pDown,noBid,noAsk,bankroll);
+  const favoredSide=pUp>=pDown?'YES':'NO';
+  let action='CHƯA VÀO NGAY — KÊ CHỜ GIÁ RẺ',best=favoredSide==='YES'?mYes:mNo,side=null,cls='skip',canEnterNow=false;
+  if(mYes.makerEdge>=mNo.makerEdge&&mYes.makerEdge>=.035){action='MUA YES (UP)';side='YES';best=mYes;cls='yes';canEnterNow=true;}
+  else if(mNo.makerEdge>mYes.makerEdge&&mNo.makerEdge>=.035){action='MUA NO (DOWN)';side='NO';best=mNo;cls='no';canEnterNow=true;}
+
+  let grade='🚫 VÙNG NHIỄU 50/50';
+  if(absZ>=1.1&&canEnterNow&&best.makerEdge>=.06)grade='🔥 HẠNG A (CỰC NÉT)';
+  else if(absZ>=.55&&canEnterNow&&best.makerEdge>=.04)grade='✅ HẠNG B (KHẢ QUAN)';
+  else if(canEnterNow)grade='⚠️ HẠNG C (NHẠY CẢM)';
+  else if(absZ<.3)action='VÙNG 50/50 — CHỈ KÊ CHỜ GIÁ HỜI';
+
+  const useTaker=canEnterNow&&minsLeft<=3.5&&best.takerEdge>=.035;
+  const proposedPrice=canEnterNow?(useTaker?best.ask:best.makerPrice):best.safeLimitPrice;
+  const proposedMode=canEnterNow?(useTaker?'MARKET (Taker)':'LIMIT (Maker)'):`LIMIT CHỜ ${favoredSide}`;
+  const proposedEV=canEnterNow?(useTaker?best.takerEV:best.makerEV):best.safeEV;
+  const proposedSize=canEnterNow?(useTaker?best.takerSizeUSD:best.makerSizeUSD):best.safeSizeUSD;
+  const proposedPct=canEnterNow?(useTaker?best.takerPct:best.makerPct):best.safePct;
+  state.lastVerdict={asset:state.asset.id,side:side||favoredSide,pWin:side==='YES'?pUp:pDown,grade};
+
+  const{whyOutcome,whyPrice}=buildReasonsLive({spot,target,diffPct,minsLeft,zScore,pUp,pDown,macroTilt,acepyrTick,favoredSide,best,canEnterNow,useTaker});
+  const vBox=document.getElementById('verdictLive');vBox.className='verdict-box '+cls;
+  vBox.innerHTML=`${basisHtml}
+    <div class="verdict-head"><span>🎯 ${action}</span><span class="grade-pill">${grade}</span></div>
+    <div class="prob-bar-wrap"><div class="prob-labels"><span class="up">YES (UP): ${(pUp*100).toFixed(1)}%</span><span class="down">NO (DOWN): ${(pDown*100).toFixed(1)}%</span></div><div class="prob-bar"><div class="prob-fill" style="width:${(pUp*100).toFixed(1)}%"></div></div></div>
+    <div class="entry-highlight">
+      <div><div class="metric-label">GIÁ ĐỀ XUẤT (${favoredSide})</div><div class="entry-price-big">$${proposedPrice.toFixed(2)} <span style="font-size:12px;color:#fff;font-weight:700">${proposedMode}</span></div><div class="note">Giá trần hủy: <b style="color:#fff">$${best.maxChase.toFixed(2)}</b></div></div>
+      <div style="text-align:right"><div class="metric-label">VỐN & LÃI KỲ VỌNG</div><div style="font-size:16px;font-weight:900;color:#fff">$${proposedSize.toFixed(2)} <span style="font-size:11.5px;color:var(--muted)">(${proposedPct.toFixed(1)}%)</span></div><div class="metric-sub up">EV: +${(proposedEV*100).toFixed(1)}%</div></div>
+    </div>
+    <div class="reason-box"><div class="reason-title">🧠 Lý do đưa ra kết quả ${favoredSide==='YES'?'YES (UP)':'NO (DOWN)'} (${(Math.max(pUp,pDown)*100).toFixed(1)}%)</div><ul>${whyOutcome.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <div class="reason-box"><div class="reason-title">📐 Lý do đề xuất giá $${proposedPrice.toFixed(2)}</div><ul>${whyPrice.map(r=>`<li>${r}</li>`).join('')}</ul></div>`;
+
+  document.getElementById('quantTable').innerHTML=`
+    <tr><th>Chỉ số</th><th>Cửa YES (UP)</th><th>Cửa NO (DOWN)</th></tr>
+    <tr><td>Xác suất (N(d2)+Flow)</td><td class="up"><b>${(pUp*100).toFixed(1)}%</b></td><td class="down"><b>${(pDown*100).toFixed(1)}%</b></td></tr>
+    <tr><td>Giá Limit (Maker) hiện tại</td><td>$${mYes.makerPrice.toFixed(2)} (+${(mYes.makerRebate*100).toFixed(2)}%)</td><td>$${mNo.makerPrice.toFixed(2)} (+${(mNo.makerRebate*100).toFixed(2)}%)</td></tr>
+    <tr><td>Giá đề xuất an toàn (+4%)</td><td><b>$${mYes.safeLimitPrice.toFixed(2)}</b></td><td><b>$${mNo.safeLimitPrice.toFixed(2)}</b></td></tr>
+    <tr><td>Edge / EV (Maker)</td><td class="${mYes.makerEdge>=0?'up':'down'}">${(mYes.makerEdge*100).toFixed(1)}% / <b>${(mYes.makerEV*100).toFixed(1)}%</b></td><td class="${mNo.makerEdge>=0?'up':'down'}">${(mNo.makerEdge*100).toFixed(1)}% / <b>${(mNo.makerEV*100).toFixed(1)}%</b></td></tr>
+    <tr><td>Giá Ask / EV (Taker)</td><td>$${mYes.ask.toFixed(2)} / ${(mYes.takerEV*100).toFixed(1)}%</td><td>$${mNo.ask.toFixed(2)} / ${(mNo.takerEV*100).toFixed(1)}%</td></tr>
+    <tr><td>Vốn Quarter-Kelly</td><td><b>$${mYes.makerSizeUSD.toFixed(2)}</b> (${mYes.makerPct.toFixed(1)}%)</td><td><b>$${mNo.makerSizeUSD.toFixed(2)}</b> (${mNo.makerPct.toFixed(1)}%)</td></tr>`;
+}
+
+function togglePasteModal(){document.getElementById('pasteModal').classList.toggle('hidden');}
+async function pasteFromClipboard(){try{document.getElementById('rawAcepyrText').value=await navigator.clipboard.readText();parseAcepyrText();}catch(e){alert('Hãy chạm vào ô trống rồi chọn Dán thủ công.');}}
+function smartParseNumber(str,refSpot=null){
+  if(!str)return NaN;let s=str.trim().replace(/\s+/g,'');const hd=s.includes('.'),hc=s.includes(',');
+  if(hd&&hc){s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');}
+  else if(hc){s=/^\d{1,3}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.');}
+  else if(hd&&/^\d{1,3}(\.\d{3})+$/.test(s)){const ai=parseFloat(s.replace(/\./g,'')),ad=parseFloat(s);if(refSpot&&refSpot>=100&&Math.abs(ai-refSpot)<Math.abs(ad-refSpot))return ai;if(!refSpot&&ai>=1000)return ai;}
+  let val=parseFloat(s);if(refSpot&&refSpot>=100&&!isNaN(val)&&val>0&&val*1000>=refSpot*.65&&val*1000<=refSpot*1.35)val*=1000;return val;
+}
+function detectAssetFromHeadline(txt){
+  const up=txt.toUpperCase(),um=up.match(/URL:\s*([^\n]+)/);
+  if(um){for(const a of ASSETS)if(a.aliases.some(al=>new RegExp(`[/\\-_]${al}(?:[/\\-_\\s]|$)`).test(um[1])))return a;}
+  const lines=up.split(/\n+/).map(s=>s.trim()).filter(Boolean),hl=lines.filter(l=>/(?:UP\s*\/\s*DOWN|UP\s+OR\s+DOWN|NEXT\s+[16]\s+HOUR|TĂNG\s*\/\s*GIẢM|LÊN\s*\/\s*XUỐNG|GIÁ\s+(?:TĂNG|GIẢM))/i.test(l)),pool=hl.length?hl:lines.slice(0,6);
+  for(const l of pool)for(const a of ASSETS)for(const al of a.aliases)if(new RegExp(`(?:^|[^A-ZÀ-Ỹ0-9])${al}(?:[^A-ZÀ-Ỹ0-9]|$)`,'i').test(l))return a;
+  return null;
+}
+function extractOrderBookAndBankroll(txt){
+  let foundBid=null,foundAsk=null,foundBankroll=null;
+  const balPats=[/(?:balance|available|cash|usdc|equity|portfolio|số\s*dư|khả\s*dụng|sự\s*cân\s*bằng|cân\s*bằng|tiền\s*mặt)\s*[:\-\s]*[\$ȺA]?\s*(\d[\d.,]*)/i,/[\$ȺA]?\s*(\d[\d.,]*)\s*(?:usdc|available|khả\s*dụng)/i];
+  for(const p of balPats){const m=txt.match(p);if(m){const v=smartParseNumber(m[1],null);if(!isNaN(v)&&v>=.5&&v<=1e6){foundBankroll=v;break;}}}
+  if(foundBankroll===null){const dm=txt.match(/(?:deposit|nạp\s*tiền|nạp|wallet|ví)[^\d]{0,30}[\$ȺA]?\s*(\d[\d.,]*)/i)||txt.match(/[\$ȺA]\s*(\d[\d.,]*)[^\d]{0,25}(?:deposit|nạp)/i);if(dm){const v=smartParseNumber(dm[1],null);if(!isNaN(v)&&v>=.5&&v<=1e6)foundBankroll=v;}}
+  const clean=txt.replace(/[+\-]\s*[\$ȺA]?\s*0[.,]\d+\b[^\n]{0,25}/gi,' ').replace(/\d+(?:[.,]\d+)?\s*%/g,' ');
+  const upB=clean.match(/(?:buy\s*up|trade\s*up|\bup\b|\byes\b|mua\s*lên|mua\s*tăng|\blên\b|\btăng\b)[^\n\d]{0,20}(?:[\$ȺA]\s*(0[.,]\d{2})|(\d{1,2})\s*¢)/i);
+  const dnB=clean.match(/(?:buy\s*down|trade\s*down|\bdown\b|\bno\b|mua\s*xuống|mua\s*giảm|\bxuống\b|\bgiảm\b)[^\n\d]{0,20}(?:[\$ȺA]\s*(0[.,]\d{2})|(\d{1,2})\s*¢)/i);
+  const pBV=m=>!m?null:(m[1]?smartParseNumber(m[1],null):(m[2]?parseInt(m[2],10)/100:null)),bUp=pBV(upB),bDn=pBV(dnB);
+  const obI=clean.search(/(?:order\s*book|sổ\s*đặt\s*hàng|sổ\s*lệnh|bảng\s*lệnh|price\s+shares\s+total|giá\s+cổ\s*phần)/i),obS=obI>=0?clean.slice(obI,obI+2400):'';
+  const rowC=l=>{const m=l.match(/^\s*[\$ȺA]?\s*(0[.,]\d{2})\b|^\s*(\d{1,2})\s*¢/);if(!m)return null;const v=m[1]?smartParseNumber(m[1],null):parseInt(m[2],10)/100;return(!isNaN(v)&&v>=.01&&v<=.99)?+v.toFixed(2):null;};
+  if(obS){
+    const isDn=/(?:trade\s*down|giao\s*dịch\s*(?:xuống|giảm))/i.test(obS.slice(0,260))&&!/(?:trade\s*up|giao\s*dịch\s*(?:lên|tăng))/i.test(obS.slice(0,260).replace(/trade\s*up[\s\S]{0,20}trade\s*down/i,''));
+    const spA=obS.search(/(?:\bspread\b|chênh\s*lệch|biên\s*độ|khoảng\s*chênh|lan\s*truyền)/i);
+    if(spA>=0){
+      const bL=obS.slice(0,spA).split(/\n+/).map(rowC).filter(v=>v!==null),aL=obS.slice(spA).replace(/(?:\bspread\b|chênh\s*lệch|biên\s*độ|khoảng\s*chênh|lan\s*truyền)[^\n]*\n?([^\n]{0,15}\$?0[.,]\d{2})?/i,'').split(/\n+/).map(rowC).filter(v=>v!==null);
+      if(bL.length&&aL.length){const bkA=bL[bL.length-1],bkB=aL[0];if(bkB<=bkA&&(bkA-bkB)<=.25){foundBid=isDn?+(1-bkA).toFixed(2):bkB;foundAsk=isDn?+(1-bkB).toFixed(2):bkA;}}
+    }
+  }
+  if((foundBid===null||foundAsk===null)&&bUp!==null&&bUp>=.01&&bUp<=.99){foundAsk=bUp;foundBid=(bDn!==null&&bDn>=.01&&bDn<=.99&&(1-bDn)<=bUp&&(bUp-(1-bDn))<=.25)?+(1-bDn).toFixed(2):Math.max(.01,+(bUp-.02).toFixed(2));}
+  if(foundBid===null||foundAsk===null){
+    const bm=clean.match(/(?:best\s*bid|\bbid\b|giá\s*mua\s*tốt\s*nhất)[^\d\n]{0,20}[\$ȺA]?\s*(0[.,]\d{2})/i),am=clean.match(/(?:best\s*ask|\bask\b|chào\s*bán\s*tốt\s*nhất)[^\d\n]{0,20}[\$ȺA]?\s*(0[.,]\d{2})/i);
+    if(bm&&am){const b=smartParseNumber(bm[1],null),a=smartParseNumber(am[1],null);if(b<=a&&(a-b)<=.25){foundBid=b;foundAsk=a;}}
+  }
+  return{foundBid,foundAsk,foundBankroll};
+}
+async function parseAcepyrText(){
+  const txt=document.getElementById('rawAcepyrText').value||'';if(!txt.trim())return;
+  if(!document.getElementById('lockAssetOnPaste').checked){const det=detectAssetFromHeadline(txt);if(det&&det.id!==state.asset.id)await selectAsset(det);}
+  const refSpot=state.manualSpot!==null?state.manualSpot:state.spot,tm=txt.match(/\b(\d{1,2}):(\d{2}):(\d{2})\b/);
+  if(tm)document.getElementById('minsInput').value=((+tm[1])*60+(+tm[2])+(+tm[3])/60).toFixed(1);
+  const obCut=txt.search(/(?:order\s*book|sổ\s*đặt\s*hàng|sổ\s*lệnh|price\s+shares\s+total)/i),hp=obCut>0?txt.slice(0,obCut):txt;
+  const tmM=hp.match(/(?:target|line|price to beat|open|ngưỡng|mục tiêu|giá tốt nhất)[^\d\$ȺA]{0,25}[\$ȺA]?\s*(\d[\d.,]*)/i),lmM=hp.match(/(?:live|current|giá trực tiếp)[^\d\$ȺA]{0,20}[\$ȺA]?\s*(\d[\d.,]*)/i);
+  const dNums=[...hp.matchAll(/(?:^|[^+\-\d])[\$Ⱥ]\s*(\d[\d.,]*)/g)].map(m=>smartParseNumber(m[1],refSpot)).filter(n=>!isNaN(n)&&n>1.2);
+  if(tmM){const v=smartParseNumber(tmM[1],refSpot);if(!isNaN(v)&&v>1.2)document.getElementById('targetInput').value=v;}else if(dNums.length>=1)document.getElementById('targetInput').value=dNums[0];
+  if(lmM){const v=smartParseNumber(lmM[1],refSpot);if(!isNaN(v)&&v>1.2)document.getElementById('acepyrTickerInput').value=v;}else if(dNums.length>=2)document.getElementById('acepyrTickerInput').value=dNums[1];
+  const ob=extractOrderBookAndBankroll(txt);
+  if(ob.foundBid!==null&&ob.foundAsk!==null&&ob.foundBid<=ob.foundAsk){document.getElementById('yesBid').value=ob.foundBid.toFixed(2);document.getElementById('yesAsk').value=ob.foundAsk.toFixed(2);}
+  if(ob.foundBankroll!==null){document.getElementById('bankrollInput').value=ob.foundBankroll;document.getElementById('evBankroll').value=ob.foundBankroll;saveBankroll();}
+  const parts=[`✅ ${state.asset.id} (${state.asset.tf}H)`];
+  parts.push(ob.foundBid!==null?`Bid/Ask: $${ob.foundBid.toFixed(2)}/$${ob.foundAsk.toFixed(2)} (Spread $${(ob.foundAsk-ob.foundBid).toFixed(2)})`:`⚠️ Chưa thấy Bid/Ask`);
+  parts.push(ob.foundBankroll!==null?`Vốn: $${ob.foundBankroll}`:`⚠️ Chưa thấy Vốn`);
+  const st=document.getElementById('pasteStatus');st.textContent=parts.join(' • ');st.classList.remove('hidden');
+  togglePasteModal();recompute();
+}
+
+function recomputeEvent(){
+  const pTrue=Math.min(.99,Math.max(.01,(parseFloat(document.getElementById('evTrueProb').value)||50)/100)),bid=Math.min(.98,Math.max(.01,parseFloat(document.getElementById('evBid').value)||.5)),ask=Math.min(.99,Math.max(bid,parseFloat(document.getElementById('evAsk').value)||.54)),bankroll=Math.max(1,parseFloat(document.getElementById('evBankroll').value)||50);
+  const mYes=calcSideMetrics(pTrue,bid,ask,bankroll),mNo=calcSideMetrics(1-pTrue,+(1-ask).toFixed(2),+(1-bid).toFixed(2),bankroll),fav=pTrue>=.5?'YES':'NO';
+  let act='CHƯA VÀO NGAY — KÊ CHỜ GIÁ RẺ',cls='skip',best=fav==='YES'?mYes:mNo,can=false;
+  if(mYes.makerEdge>=mNo.makerEdge&&mYes.makerEdge>=.035){act='MUA YES';cls='yes';best=mYes;can=true;}else if(mNo.makerEdge>mYes.makerEdge&&mNo.makerEdge>=.035){act='MUA NO';cls='no';best=mNo;can=true;}
+  const pF=fav==='YES'?pTrue:(1-pTrue),rP=can?best.makerPrice:best.safeLimitPrice,rE=can?best.makerEV:best.safeEV,rS=can?best.makerSizeUSD:best.safeSizeUSD,rPct=can?best.makerPct:best.safePct;
+  const el=document.getElementById('verdictEvent');el.className='verdict-box '+cls;
+  el.innerHTML=`<div class="verdict-head"><span>🎯 ${act}</span></div><div class="entry-highlight"><div><div class="metric-label">GIÁ ĐỀ XUẤT (${fav})</div><div class="entry-price-big">$${rP.toFixed(2)} <span style="font-size:12px;color:#fff">${can?'LIMIT Maker':'CHỜ KHỚP'}</span></div><div class="note">Giá trần hủy: <b style="color:#fff">$${best.maxChase.toFixed(2)}</b></div></div><div style="text-align:right"><div class="metric-label">VỐN & EV</div><div style="font-size:16px;font-weight:900;color:#fff">$${rS.toFixed(2)} (${rPct.toFixed(1)}%)</div><div class="metric-sub up">EV: +${(rE*100).toFixed(1)}%</div></div></div><div class="reason-box"><div class="reason-title">🧠 Lý do ${fav} (${(pF*100).toFixed(1)}%)</div><ul><li>Xác suất ước tính <b>${(pF*100).toFixed(1)}%</b> vs Acepyr Bid/Ask <b>$${best.bid.toFixed(2)}/$${best.ask.toFixed(2)}</b> (Edge <b>${(best.makerEdge*100).toFixed(1)}%</b>).</li></ul></div><div class="reason-box"><div class="reason-title">📐 Lý do giá $${rP.toFixed(2)}</div><ul><li>${can?`Đặt Limit <b>$${best.makerPrice.toFixed(2)}</b> ăn Maker Rebate +${(best.makerRebate*100).toFixed(2)}% & tiết kiệm Spread $${best.spread.toFixed(2)}.`:`Đặt chờ tại <b>$${best.safeLimitPrice.toFixed(2)}</b> để giữ tối thiểu +4% Edge (EV +${(best.safeEV*100).toFixed(1)}%).`}</li></ul></div>`;
+}
+
+function getLogs(){try{return JSON.parse(localStorage.getItem('acepyr_logs')||'[]');}catch{return[];}}
+function logTradeResult(won){const logs=getLogs(),v=state.lastVerdict||{asset:state.asset.id,side:'MANUAL',grade:'-'};logs.unshift({time:new Date().toLocaleTimeString(),asset:v.asset,side:v.side,grade:v.grade,won});localStorage.setItem('acepyr_logs',JSON.stringify(logs.slice(0,100)));renderStats();alert(`Đã ghi ${won?'THẮNG ✅':'THUA ❌'} cho ${v.asset}!`);}
+function clearStats(){localStorage.removeItem('acepyr_logs');renderStats();}
+function renderStats(){const logs=getLogs(),wins=logs.filter(l=>l.won).length,wr=logs.length?((wins/logs.length)*100).toFixed(1):'0.0';document.getElementById('statsSummary').innerHTML=`Tổng kèo: <b>${logs.length}</b> | Thắng: <b class="up">${wins}</b> | Thua: <b class="down">${logs.length-wins}</b> | Winrate: <b>${wr}%</b>`;document.getElementById('statsTable').innerHTML=`<tr><th>Giờ</th><th>Mã</th><th>Cửa</th><th>Hạng</th><th>Kết quả</th></tr>`+logs.slice(0,20).map(l=>`<tr><td>${l.time}</td><td>${l.asset}</td><td>${l.side}</td><td>${l.grade}</td><td class="${l.won?'up':'down'}"><b>${l.won?'THẮNG':'THUA'}</b></td></tr>`).join('');}
+
+function renderChips(){
+  const g1=document.getElementById('chips-1h'),g6=document.getElementById('chips-6h');
+  g1.innerHTML='<span style="font-size:10.5px;color:var(--muted);align-self:center">1H:</span>';
+  g6.innerHTML='<span style="font-size:10.5px;color:var(--muted);align-self:center">6H:</span>';
+  ASSETS.forEach(a=>{const b=document.createElement('button');b.className='chip'+(a.id===state.asset.id?' active':'');b.textContent=a.id;b.onclick=()=>selectAsset(a);(a.tf===1?g1:g6).appendChild(b);});
+}
+async function selectAsset(a){
+  state.asset=a;state.manualSpot=null;state.spot=null;state.prevCloseBoundary=null;state.openBoundary=null;state.okxTradeBuyVol=0;state.okxTradeTotVol=0;
+  document.getElementById('targetInput').value='';document.getElementById('acepyrTickerInput').value='';document.getElementById('manualSpotInput').value='';
+  document.getElementById('windowBadge').textContent=`${a.id} • ${a.tf}H`;
+  document.getElementById('altFeedWrap').innerHTML=a.id==='GOLD'?`<button class="btn-mini" onclick="refreshAssetData('binPerp')">Thử XAUT Perp</button>`:'';
+  renderChips();syncWindowTime();await refreshAssetData();
+}
+async function refreshAssetData(force=null){
+  const ml=++state.loadSession,b=document.getElementById('connBadge');b.textContent='Đang tải...';b.className='badge';
+  const d=await loadAssetMarketData(state.asset,force);if(ml!==state.loadSession)return;
+  state.candles5m=d.c5;state.spot=d.spot;state.activeSource=d.srcName;
+  const q=computeQuantSignals(d.c5,state.asset.defVol);state.sigma1h=q.sigma1h;state.takerBuyPct=q.takerBuyPct;state.rsi5m=q.rsi5m;state.vwapDistPct=q.vwapDistPct;state.flowBias=q.flowBias;
+  const oi=d.c5.findIndex(c=>c.t===d.startMs);
+  if(oi>=0){state.openBoundary=d.c5[oi].o;state.prevCloseBoundary=oi>0?d.c5[oi-1].c:d.c5[oi].o;if(!document.getElementById('targetInput').value)document.getElementById('targetInput').value=state.prevCloseBoundary;document.getElementById('boundaryHint').textContent=`Last:${fmtP(state.prevCloseBoundary)} | Open:${fmtP(state.openBoundary)}`;}
+  else document.getElementById('boundaryHint').textContent='Chờ Target Line';
+  connectWebSocket(state.asset,d.srcKey);recompute();
+}
+function useBoundary(t){const v=t==='prevClose'?state.prevCloseBoundary:state.openBoundary;if(v){document.getElementById('targetInput').value=v;recompute();}}
+function applyManualSpot(){const v=parseFloat(document.getElementById('manualSpotInput').value);state.manualSpot=isNaN(v)?null:v;recompute();}
+function stepVal(id,d){const el=document.getElementById(id);el.value=Math.min(.99,Math.max(.01,+((parseFloat(el.value)||.5)+d).toFixed(2))).toFixed(2);recompute();}
+function updateMacroLabel(){const v=parseFloat(document.getElementById('macroSlider').value)||0;document.getElementById('macroLabel').textContent=v===0?'0% Trung tính':(v>0?`+${v}% Tăng`:`${v}% Giảm`);}
+function saveBankroll(){localStorage.setItem('acepyr_bankroll',document.getElementById('bankrollInput').value);}
+function switchTab(tab){['live','event','stats'].forEach((t,i)=>{document.querySelectorAll('.tab-btn')[i].classList.toggle('active',t===tab);document.getElementById('tab-'+t).classList.toggle('hidden',t!==tab);});if(tab==='event')recomputeEvent();if(tab==='stats')renderStats();}
+
+setInterval(()=>{const r=getCurrentWindowBounds(state.asset.tf).endMs-Date.now();document.getElementById('countdownDisplay').textContent=formatHMS(r);if(r<=1000)setTimeout(()=>refreshAssetData(),1500);},1000);
+(function boot(){const s=localStorage.getItem('acepyr_bankroll');if(s){document.getElementById('bankrollInput').value=s;document.getElementById('evBankroll').value=s;}selectAsset(ASSETS[0]);})();
+</script>
+</body>
+</html>
