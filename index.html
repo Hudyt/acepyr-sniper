@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Acepyr Quant Sniper v4.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Acepyr Quant Sniper v4.1</title>
 <style>
   :root{
     --bg:#0b101b;--card:#131b2c;--card2:#1a243b;--border:#293754;--text:#f8fafc;--muted:#94a3b8;
@@ -11,108 +11,138 @@
     --amber:#f59e0b;--amber-bg:rgba(245,158,11,.15);--blue:#3b82f6;--blue-bg:rgba(59,130,246,.18);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5;padding-bottom:40px}
-  .container{max-width:1120px;margin:0 auto;padding:16px}
-  .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px}
-  .brand{font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px}
-  .badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.45;padding-bottom:44px}
+  .container{max-width:1120px;margin:0 auto;padding:14px}
+  .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px}
+  .brand{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
   .badge.live{color:var(--green);border-color:rgba(16,185,129,.5);background:var(--green-bg)}
   .badge.warn{color:var(--amber);border-color:rgba(245,158,11,.5);background:var(--amber-bg)}
   .badge.err{color:var(--red);border-color:rgba(239,68,68,.5);background:var(--red-bg)}
 
-  .tabs{display:flex;gap:8px}
-  .tab-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
+  .top-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tabs,.ui-switch{display:flex;gap:5px}
+  .tab-btn,.ui-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
   .tab-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .ui-btn.active{background:rgba(16,185,129,.18);border-color:var(--green);color:#6ee7b7}
 
   .layout-2col{display:grid;grid-template-columns:1.05fr 0.95fr;gap:16px;align-items:start}
-  @media(max-width:880px){.layout-2col{grid-template-columns:1fr}.container{padding:10px}}
 
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
-  .card-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+  .card-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 
-  .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
-  .chip-lbl{font-size:11px;font-weight:800;color:var(--muted);min-width:26px}
-  .chip{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
-  .chip:hover{border-color:var(--blue);color:#fff}
+  .chip-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;align-items:center}
+  .chip-lbl{font-size:11px;font-weight:800;color:var(--muted);min-width:24px}
+  .chip{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
   .chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
 
-  .btn-paste{width:100%;background:linear-gradient(135deg,#4f46e5,#2563eb);border:none;color:#fff;padding:11px 14px;border-radius:10px;font-weight:800;font-size:13.5px;cursor:pointer;margin-bottom:12px}
-  .btn-mini{background:var(--card2);border:1px solid var(--border);color:#93c5fd;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
-  .btn-mini:hover{border-color:var(--blue)}
+  .btn-paste{width:100%;background:linear-gradient(135deg,#4f46e5,#2563eb);border:none;color:#fff;padding:10px 12px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;margin-bottom:10px}
+  .btn-mini{background:var(--card2);border:1px solid var(--border);color:#93c5fd;padding:4px 9px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
 
-  .compare-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
-  @media(max-width:520px){.compare-grid{grid-template-columns:1fr 1fr}}
-  .stat-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-  .stat-lbl{font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:2px}
-  .stat-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
-  .stat-sub{font-size:12px;font-weight:700;margin-top:2px}
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+  .stat-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+  .stat-lbl{font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+  .stat-val{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+  .stat-sub{font-size:11.5px;font-weight:700;margin-top:2px}
   .up{color:var(--green)}.down{color:var(--red)}.muted{color:var(--muted)}
 
-  canvas#spark{width:100%;height:96px;display:block;border-radius:10px;background:#090e17;border:1px solid var(--border);margin:10px 0}
+  .flow-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+  .flow-item{background:#0d1320;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center}
+  .flow-item span{display:block;font-size:10px;color:var(--muted)}.flow-item b{font-size:12px;font-variant-numeric:tabular-nums}
 
-  .form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-  @media(max-width:520px){.form-grid{grid-template-columns:1fr 1fr}}
-  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-  .field label{font-size:12px;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;align-items:center}
-  input,textarea{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:10px 11px;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;outline:none}
+  canvas#spark{width:100%;height:88px;display:block;border-radius:9px;background:#090e17;border:1px solid var(--border);margin:8px 0}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .field{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+  .field label{font-size:11px;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  input,textarea{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 9px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;outline:none}
   input:focus,textarea:focus{border-color:var(--blue)}
-  .step-wrap{display:flex;gap:4px}
-  .step-btn{background:#25334d;border:1px solid var(--border);color:#fff;width:34px;border-radius:8px;font-weight:800;font-size:16px;cursor:pointer;flex-shrink:0}
+  .step-wrap{display:flex;gap:3px}
+  .step-btn{background:#25334d;border:1px solid var(--border);color:#fff;width:30px;height:35px;border-radius:7px;font-weight:800;font-size:15px;cursor:pointer;flex-shrink:0}
 
-  /* RIGHT COLUMN: BIG CLEAR VERDICT */
-  .verdict-card{border-radius:16px;padding:18px;border:2px solid var(--border);margin-bottom:14px}
+  .verdict-card{border-radius:14px;padding:15px;border:2px solid var(--border);margin-bottom:12px}
   .verdict-card.yes{background:linear-gradient(145deg,rgba(16,185,129,.16),var(--card));border-color:var(--green)}
   .verdict-card.no{background:linear-gradient(145deg,rgba(239,68,68,.16),var(--card));border-color:var(--red)}
   .verdict-card.skip{background:linear-gradient(145deg,rgba(245,158,11,.13),var(--card));border-color:var(--amber)}
 
-  .v-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-  .v-action{font-size:22px;font-weight:900}
-  .alert-banner{border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700;margin-bottom:12px;line-height:1.45}
+  .v-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .v-action{font-size:19px;font-weight:900}
+  .alert-banner{border-radius:9px;padding:9px 11px;font-size:12px;font-weight:700;margin-bottom:10px;line-height:1.4}
   .alert-warn{background:var(--amber-bg);border:1px solid rgba(245,158,11,.5);color:#fef3c7}
   .alert-danger{background:var(--red-bg);border:1px solid rgba(239,68,68,.6);color:#fecaca}
 
-  .prob-wrap{margin:12px 0}
-  .prob-nums{display:flex;justify-content:space-between;font-size:14px;font-weight:800;margin-bottom:6px}
-  .prob-track{height:12px;background:var(--red);border-radius:999px;overflow:hidden}
+  .prob-wrap{margin:10px 0}
+  .prob-nums{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:5px}
+  .prob-track{height:10px;background:var(--red);border-radius:999px;overflow:hidden}
   .prob-fill{height:100%;background:var(--green);transition:width .25s ease}
 
-  .action-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px;margin:12px 0}
-  .big-price{font-size:26px;font-weight:900;color:#fde047;font-variant-numeric:tabular-nums}
+  .action-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:12px;margin:10px 0}
+  .big-price{font-size:23px;font-weight:900;color:#fde047;font-variant-numeric:tabular-nums}
 
-  .explain-block{background:rgba(15,23,42,.75);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:12px 14px;margin-top:10px}
-  .explain-title{font-size:12.5px;font-weight:800;color:#93c5fd;margin-bottom:6px}
-  .explain-block ul{margin:0;padding-left:18px;font-size:13px}
-  .explain-block li{margin-bottom:5px;color:#e2e8f0}
+  .explain-block{background:rgba(15,23,42,.75);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;margin-top:9px}
+  .explain-title{font-size:11.5px;font-weight:800;color:#93c5fd;margin-bottom:5px;text-transform:uppercase}
+  .explain-block ul{margin:0;padding-left:16px;font-size:12.5px}
+  .explain-block li{margin-bottom:4px;color:#e2e8f0}
 
   .hidden{display:none}
-  table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
   th:first-child,td:first-child{text-align:left;color:var(--muted)}
-  .chk-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);cursor:pointer}
+  .chk-row{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer}
   .chk-row input{width:auto}
+
+  /* ===== MOBILE CLASSIC MODE (Manual toggle OR Auto <= 880px) ===== */
+  body.mode-mobile .container{max-width:540px;padding:10px 12px}
+  body.mode-mobile .layout-2col{grid-template-columns:1fr;gap:0}
+  body.mode-mobile .compare-grid{grid-template-columns:1fr 1fr}
+  body.mode-mobile .compare-grid .stat-box:last-child{grid-column:span 2;display:flex;justify-content:space-between;align-items:center}
+  body.mode-mobile .stat-val{font-size:17px}
+  body.mode-mobile .v-action{font-size:17px}
+  body.mode-mobile .big-price{font-size:20px}
+  body.mode-mobile .card{padding:11px;margin-bottom:10px}
+  body.mode-mobile .topbar{flex-direction:column;align-items:stretch}
+
+  @media(max-width:880px){
+    body.mode-auto .container{max-width:540px;padding:10px 12px}
+    body.mode-auto .layout-2col{grid-template-columns:1fr;gap:0}
+    body.mode-auto .compare-grid{grid-template-columns:1fr 1fr}
+    body.mode-auto .compare-grid .stat-box:last-child{grid-column:span 2;display:flex;justify-content:space-between;align-items:center}
+    body.mode-auto .stat-val{font-size:17px}
+    body.mode-auto .v-action{font-size:17px}
+    body.mode-auto .big-price{font-size:20px}
+    body.mode-auto .card{padding:11px;margin-bottom:10px}
+    body.mode-auto .topbar{flex-direction:column;align-items:stretch}
+  }
 </style>
 </head>
-<body>
+<body class="mode-auto">
 <div class="container">
   <div class="topbar">
-    <div class="brand">🎯 ACEPYR SNIPER <span class="badge live">v4.0</span> <span class="badge" id="windowBadge">--</span> <span class="badge" id="connBadge">Đang kết nối...</span></div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('live')">⚡ Kèo 1h / 6h</button>
-      <button class="tab-btn" onclick="switchTab('event')">🧠 Sự Kiện / Meta</button>
-      <button class="tab-btn" onclick="switchTab('stats')">📈 Thống Kê</button>
+    <div class="brand">🎯 ACEPYR SNIPER <span class="badge live">v4.1</span> <span class="badge" id="windowBadge">--</span> <span class="badge" id="connBadge">Đang kết nối...</span></div>
+    <div class="top-controls">
+      <div class="ui-switch" title="Chuyển giao diện PC / Điện thoại">
+        <button class="ui-btn active" id="ui-auto" onclick="setUiMode('auto')">🔄 Auto</button>
+        <button class="ui-btn" id="ui-pc" onclick="setUiMode('pc')">🖥️ PC</button>
+        <button class="ui-btn" id="ui-mobile" onclick="setUiMode('mobile')">📱 ĐT</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('live')">⚡ 1h/6h</button>
+        <button class="tab-btn" onclick="switchTab('event')">🧠 Event</button>
+        <button class="tab-btn" onclick="switchTab('stats')">📈 Thống Kê</button>
+      </div>
     </div>
   </div>
 
   <!-- TAB 1: LIVE -->
   <div id="tab-live" class="layout-2col">
-    <!-- LEFT COLUMN: DATA & INPUTS -->
+    <!-- LEFT / TOP COLUMN -->
     <div>
       <button class="btn-paste" onclick="togglePasteModal()">📋 Dán nhanh dữ liệu copy từ trang Acepyr</button>
-      <div id="pasteStatus" class="hidden" style="margin:-6px 0 12px;font-size:12.5px;color:#c4b5fd;font-weight:700"></div>
+      <div id="pasteStatus" class="hidden" style="margin:-4px 0 10px;font-size:12px;color:#c4b5fd;font-weight:700"></div>
 
       <div id="pasteModal" class="card hidden" style="border-color:#6366f1">
         <div class="card-title"><span>Dán toàn bộ chữ copy từ trang Acepyr</span><button class="btn-mini" onclick="togglePasteModal()">Đóng</button></div>
-        <textarea id="rawAcepyrText" rows="4" placeholder="Trên Acepyr: Bấm Ctrl+A -> Ctrl+C rồi bấm Ctrl+V vào đây..."></textarea>
+        <textarea id="rawAcepyrText" rows="4" placeholder="Copy trên Acepyr rồi dán vào đây..."></textarea>
         <label class="chk-row" style="margin:8px 0"><input type="checkbox" id="lockAssetOnPaste" /> Giữ nguyên mã tôi đang chọn (không tự đổi mã)</label>
         <div style="display:flex;gap:8px">
           <button class="btn-paste" style="margin:0" onclick="parseAcepyrText()">⚡ Tự động điền số liệu</button>
@@ -123,7 +153,7 @@
       <div class="card">
         <div class="card-title">
           <span>1. Chọn thị trường trên Acepyr</span>
-          <div style="display:flex;gap:6px" id="sourceSwitchWrap"></div>
+          <div style="display:flex;gap:5px" id="sourceSwitchWrap"></div>
         </div>
         <div class="chip-row" id="chips-1h"><span class="chip-lbl">1H</span></div>
         <div class="chip-row" id="chips-6h"><span class="chip-lbl">6H</span></div>
@@ -140,40 +170,49 @@
             <div class="stat-sub" id="acepyrDistDisplay">Chưa nhập</div>
           </div>
           <div class="stat-box">
-            <div class="stat-lbl">THỜI GIAN CÒN LẠI</div>
-            <div class="stat-val" id="countdownDisplay">--:--:--</div>
+            <div>
+              <div class="stat-lbl">ĐÓNG CỬA SỔ UTC</div>
+              <div class="stat-val" id="countdownDisplay">--:--:--</div>
+            </div>
             <div class="stat-sub muted" id="boundaryHint">--</div>
           </div>
         </div>
 
-        <canvas id="spark" width="520" height="96"></canvas>
+        <div class="flow-strip">
+          <div class="flow-item"><span>Biến động/h</span><b id="fVol">--</b></div>
+          <div class="flow-item"><span>Lực Mua</span><b id="fBuy">--</b></div>
+          <div class="flow-item"><span>RSI (5m)</span><b id="fRsi">--</b></div>
+          <div class="flow-item"><span>So VWAP</span><b id="fVwap">--</b></div>
+        </div>
+
+        <canvas id="spark" width="520" height="88"></canvas>
 
         <div class="form-grid">
           <div class="field">
-            <label>Mục tiêu Acepyr ($) <button class="btn-mini" style="padding:1px 6px;font-size:10px" onclick="useBoundary('prevClose')">Lấy sàn</button></label>
+            <label>Mục tiêu ($) <button class="btn-mini" style="padding:1px 6px;font-size:10px" onclick="useBoundary('prevClose')">Sàn</button></label>
             <input type="number" step="any" id="targetInput" oninput="recompute()" placeholder="Price To Beat" />
           </div>
           <div class="field">
-            <label>Giá đang chạy Acepyr</label>
+            <label>Giá trên Acepyr</label>
             <input type="number" step="any" id="acepyrTickerInput" oninput="recompute()" placeholder="Delayed Price" />
           </div>
           <div class="field">
-            <label>Phút còn lại <button class="btn-mini" style="padding:1px 6px;font-size:10px" onclick="syncWindowTime()">Sync</button></label>
+            <label>Phút còn <button class="btn-mini" style="padding:1px 6px;font-size:10px" onclick="syncWindowTime()">Sync</button></label>
             <input type="number" step="0.1" id="minsInput" oninput="state.manualMins=true;recompute()" />
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:4px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:2px">
           <label class="chk-row"><input type="checkbox" id="autoBasis" checked onchange="recompute()" /> Tự bù lệch giá đầu phiên</label>
-          <label class="chk-row"><input type="checkbox" id="autoSyncMins" checked onchange="if(this.checked){state.manualMins=false;syncWindowTime();}" /> Tự đếm lùi thời gian</label>
+          <label class="chk-row"><input type="checkbox" id="autoSyncMins" checked onchange="if(this.checked){state.manualMins=false;syncWindowTime();}" /> Tự đếm lùi phút</label>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>2. Giá đang bán trên Acepyr & Vốn của bạn</span><span class="badge" id="spreadBadge">Chênh lệch: --</span></div>
+        <div class="card-title"><span>2. Giá đang bán trên Acepyr & Vốn</span><span class="badge" id="spreadBadge">Chênh: --</span></div>
         <div class="form-grid">
           <div class="field">
-            <label>Giá đặt mua TĂNG (Bid $)</label>
+            <label>Mua TĂNG (Bid $)</label>
             <div class="step-wrap">
               <button class="step-btn" onclick="stepVal('yesBid',-0.01)">-</button>
               <input type="number" step="0.01" min="0.01" max="0.98" value="0.49" id="yesBid" oninput="recompute()" />
@@ -181,7 +220,7 @@
             </div>
           </div>
           <div class="field">
-            <label>Giá bán ngay TĂNG (Ask $)</label>
+            <label>Bán TĂNG (Ask $)</label>
             <div class="step-wrap">
               <button class="step-btn" onclick="stepVal('yesAsk',-0.01)">-</button>
               <input type="number" step="0.01" min="0.02" max="0.99" value="0.52" id="yesAsk" oninput="recompute()" />
@@ -193,32 +232,31 @@
             <input type="number" step="any" min="1" value="50" id="bankrollInput" oninput="saveBankroll();recompute()" />
           </div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)" id="bookMirror"></div>
-        <div class="field" style="margin:10px 0 0">
-          <label>Tác động tin Kinh tế / Chính trị bên ngoài (<span id="macroLabel">0% Bình thường</span>)</label>
-          <div style="display:flex;align-items:center;gap:10px"><span style="color:var(--red);font-size:12px">Tin xấu -6%</span><input type="range" min="-6" max="6" step="0.5" value="0" id="macroSlider" oninput="updateMacroLabel();recompute()" style="padding:0;height:6px;accent-color:var(--blue)" /><span style="color:var(--green);font-size:12px">+6% Tin tốt</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)" id="bookMirror"></div>
+        <div class="field" style="margin:8px 0 0">
+          <label>Tin Kinh tế / Chính trị (<span id="macroLabel">0% Bình thường</span>)</label>
+          <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--red);font-size:11px">-6%</span><input type="range" min="-6" max="6" step="0.5" value="0" id="macroSlider" oninput="updateMacroLabel();recompute()" style="padding:0;height:6px;accent-color:var(--blue)" /><span style="color:var(--green);font-size:11px">+6%</span></div>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT COLUMN: CLEAR VERDICT & REASONS -->
+    <!-- RIGHT / BOTTOM COLUMN -->
     <div>
       <div id="verdictLive" class="verdict-card skip"></div>
 
       <div class="card">
         <div class="card-title">
-          <span>Ghi lại kết quả để đo tỷ lệ thắng</span>
-          <div style="display:flex;gap:6px">
-            <button class="btn-mini" style="color:var(--green)" onclick="logTradeResult(true)">+ Ghi THẮNG</button>
-            <button class="btn-mini" style="color:var(--red)" onclick="logTradeResult(false)">+ Ghi THUA</button>
+          <span>Ghi kết quả & Bảng chi tiết</span>
+          <div style="display:flex;gap:5px">
+            <button class="btn-mini" style="color:var(--green)" onclick="logTradeResult(true)">+ THẮNG</button>
+            <button class="btn-mini" style="color:var(--red)" onclick="logTradeResult(false)">+ THUA</button>
           </div>
         </div>
-        <button class="btn-mini" style="width:100%;padding:8px" onclick="document.getElementById('detailMath').classList.toggle('hidden')">📊 Bấm xem / ẩn bảng số liệu toán học chi tiết</button>
+        <button class="btn-mini" style="width:100%;padding:7px" onclick="document.getElementById('detailMath').classList.toggle('hidden')">📊 Bấm xem / ẩn bảng toán học chi tiết</button>
         <div id="detailMath" class="hidden" style="margin-top:10px">
-          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;color:var(--muted)" id="techSummary"></div>
           <table id="quantTable"></table>
-          <div style="margin-top:10px;font-size:12px;color:var(--muted)">
-            Nhập tay giá sàn (nếu mạng chặn): <input type="number" step="any" id="manualSpotInput" placeholder="Để trống nếu đang LIVE" oninput="applyManualSpot()" style="width:150px;display:inline-block;padding:5px 8px;font-size:12px;margin-left:6px" />
+          <div style="margin-top:8px;font-size:11.5px;color:var(--muted)">
+            Nhập tay giá sàn (nếu mạng chặn): <input type="number" step="any" id="manualSpotInput" placeholder="Trống nếu đang LIVE" oninput="applyManualSpot()" style="width:140px;display:inline-block;padding:4px 7px;font-size:12px;margin-left:4px" />
           </div>
         </div>
       </div>
@@ -244,8 +282,8 @@
   <!-- TAB 3: STATS -->
   <div id="tab-stats" class="hidden">
     <div class="card">
-      <div class="card-title"><span>Thống Kê Tỷ Lệ Thắng Thực Tế Của Bạn</span><button class="btn-mini" onclick="clearStats()">Xóa lịch sử</button></div>
-      <div id="statsSummary" style="font-size:15px;margin-bottom:12px"></div>
+      <div class="card-title"><span>Thống Kê Tỷ Lệ Thắng Thực Tế</span><button class="btn-mini" onclick="clearStats()">Xóa lịch sử</button></div>
+      <div id="statsSummary" style="font-size:14px;margin-bottom:10px"></div>
       <table id="statsTable"></table>
     </div>
   </div>
@@ -276,6 +314,12 @@ const ASSETS=[
   {id:'SKHY',tf:6,aliases:['SKHY','HYNIX'],primary:'binPerp',binPerp:'SKHYUSDT',okx:'SKHY-USDT-SWAP',defVol:.0065,isEq:1}
 ];
 let state={asset:ASSETS[0],spot:null,prevCloseBoundary:null,openBoundary:null,candles5m:[],sigma1h:.0045,takerBuyPct:50,rsi5m:50,vwapDistPct:0,flowBias:0,ws:null,wsSession:0,loadSession:0,pollTimer:null,activeSource:'--',manualSpot:null,manualMins:false,lastVerdict:null,okxTradeBuyVol:0,okxTradeTotVol:0};
+
+function setUiMode(mode){
+  document.body.className='mode-'+mode;
+  ['auto','pc','mobile'].forEach(m=>document.getElementById('ui-'+m).classList.toggle('active',m===mode));
+  localStorage.setItem('acepyr_ui_mode',mode);
+}
 
 function normCDF(x){const a1=.254829592,a2=-.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=.3275911,s=x<0?-1:1,ax=Math.abs(x)/Math.SQRT2,t=1/(1+p*ax);return .5*(1+s*(1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-ax*ax)));}
 function takerFeeRate(p){return .032*p*(1-p);}
@@ -326,13 +370,13 @@ function connectWebSocket(a,k){
   else if(k==='binPerp'&&a.binPerp){url=`wss://fstream.binance.com/ws/${a.binPerp.toLowerCase()}@aggTrade`;mode='bin';}
   else if(a.okx){url='wss://ws.okx.com:8443/ws/v5/public';mode='okx';}
   else if(a.binPerp){url=`wss://fstream.binance.com/ws/${a.binPerp.toLowerCase()}@aggTrade`;mode='bin';}
-  if(!url){badge.textContent=state.spot?'🟡 Tự cập nhật 4s':'🔴 Mất kết nối';badge.className=state.spot?'badge warn':'badge err';startRestPolling(a,k);return;}
-  let opened=false;setTimeout(()=>{if(sess===state.wsSession&&!opened){badge.textContent='🟡 Tự cập nhật 4s';badge.className='badge warn';startRestPolling(a,k);}},3200);
+  if(!url){badge.textContent=state.spot?'🟡 Auto 4s':'🔴 Offline';badge.className=state.spot?'badge warn':'badge err';startRestPolling(a,k);return;}
+  let opened=false;setTimeout(()=>{if(sess===state.wsSession&&!opened){badge.textContent='🟡 Auto 4s';badge.className='badge warn';startRestPolling(a,k);}},3200);
   try{
     const ws=new WebSocket(url);state.ws=ws;
-    ws.onopen=()=>{if(sess!==state.wsSession)return ws.close();opened=true;if(state.pollTimer)clearInterval(state.pollTimer);badge.textContent='🟢 LIVE từng giây';badge.className='badge live';if(mode==='okx')ws.send(JSON.stringify({op:'subscribe',args:[{channel:'tickers',instId:a.okx},{channel:'trades',instId:a.okx}]}));};
+    ws.onopen=()=>{if(sess!==state.wsSession)return ws.close();opened=true;if(state.pollTimer)clearInterval(state.pollTimer);badge.textContent='🟢 LIVE';badge.className='badge live';if(mode==='okx')ws.send(JSON.stringify({op:'subscribe',args:[{channel:'tickers',instId:a.okx},{channel:'trades',instId:a.okx}]}));};
     ws.onmessage=e=>{if(sess!==state.wsSession||state.manualSpot!==null)return;try{const m=JSON.parse(e.data);if(mode==='bin'&&m.p)updateLiveSpot(+m.p);else if(mode==='okx'&&m.data?.length){if(m.arg?.channel==='tickers'&&m.data[0].last)updateLiveSpot(+m.data[0].last);if(m.arg?.channel==='trades'){m.data.forEach(tr=>{const sz=+tr.sz||0;state.okxTradeTotVol+=sz;if(tr.side==='buy')state.okxTradeBuyVol+=sz;if(tr.px)updateLiveSpot(+tr.px);});if(state.okxTradeTotVol>0)state.takerBuyPct=(state.okxTradeBuyVol/state.okxTradeTotVol)*100;}}}catch(x){}};
-    ws.onerror=()=>{if(sess!==state.wsSession)return;badge.textContent='🟡 Tự cập nhật 4s';badge.className='badge warn';startRestPolling(a,k);};
+    ws.onerror=()=>{if(sess!==state.wsSession)return;badge.textContent='🟡 Auto 4s';badge.className='badge warn';startRestPolling(a,k);};
   }catch(e){startRestPolling(a,k);}
 }
 function updateLiveSpot(p){if(!p||isNaN(p))return;state.spot=p;if(state.candles5m.length)state.candles5m[state.candles5m.length-1].c=p;recompute();}
@@ -372,100 +416,86 @@ function recompute(){
   const autoBasis=document.getElementById('autoBasis').checked;
   const spread=Math.max(0,+(yesAsk-yesBid).toFixed(2)),noBid=+(1-yesAsk).toFixed(2),noAsk=+(1-yesBid).toFixed(2);
 
-  document.getElementById('sourceLabel').textContent=state.manualSpot!==null?'NHẬP TAY':state.activeSource;
+  document.getElementById('sourceLabel').textContent=state.manualSpot!==null?'NHẬP TAY':state.activeSource.split(' ')[0];
   document.getElementById('spotDisplay').textContent=fmtP(rawSpot);
   document.getElementById('acepyrDisplay').textContent=(!isNaN(acepyrTick)&&acepyrTick>0)?fmtP(acepyrTick):'--';
-  const spBadge=document.getElementById('spreadBadge');spBadge.textContent=`Chênh Bid/Ask: $${spread.toFixed(2)}`;spBadge.className='badge '+(spread>=.02?'live':'warn');
-  document.getElementById('bookMirror').innerHTML=`<span>Cửa GIẢM (NO): Mua <b>$${noBid.toFixed(2)}</b> • Bán ngay <b>$${noAsk.toFixed(2)}</b></span><span>${spread>=.02?'Nên đặt Limit để mua rẻ hơn':'Chênh lệch sát'}</span>`;
-  document.getElementById('techSummary').innerHTML=`<span>Biến động: <b>${(state.sigma1h*100).toFixed(2)}%/h</b></span><span>Lực mua: <b>${state.takerBuyPct.toFixed(0)}%</b></span><span>RSI: <b>${state.rsi5m.toFixed(0)}</b></span>`;
+  const spBadge=document.getElementById('spreadBadge');spBadge.textContent=`Chênh: $${spread.toFixed(2)}`;spBadge.className='badge '+(spread>=.02?'live':'warn');
+  document.getElementById('bookMirror').innerHTML=`<span>Cửa GIẢM (NO): Mua <b>$${noBid.toFixed(2)}</b> • Bán ngay <b>$${noAsk.toFixed(2)}</b></span><span>${spread>=.02?'Nên đặt Limit':'Chênh sát'}</span>`;
+  document.getElementById('fVol').textContent=(state.sigma1h*100).toFixed(2)+'%';
+  document.getElementById('fBuy').innerHTML=`<span class="${state.takerBuyPct>=53?'up':(state.takerBuyPct<=47?'down':'')}">${state.takerBuyPct.toFixed(0)}%</span>`;
+  document.getElementById('fRsi').textContent=state.rsi5m.toFixed(0);
+  document.getElementById('fVwap').innerHTML=`<span class="${state.vwapDistPct>=0?'up':'down'}">${state.vwapDistPct>=0?'+':''}${state.vwapDistPct.toFixed(2)}%</span>`;
 
   if(!rawSpot||isNaN(target)||target<=0){
     drawSparkline(state.candles5m,null);
     document.getElementById('distDisplay').textContent='Chờ giá mục tiêu...';
-    document.getElementById('verdictLive').innerHTML=`<div class="v-action">⏳ Chưa có Mục tiêu Acepyr</div><p class="muted">Bấm nút Dán nhanh ở trên hoặc nhập ô "Mục tiêu Acepyr" để bắt đầu phân tích.</p>`;
+    document.getElementById('verdictLive').innerHTML=`<div class="v-action">⏳ Chưa có Mục tiêu Acepyr</div><p class="muted">Bấm nút Dán nhanh ở trên hoặc nhập ô "Mục tiêu ($)" để bắt đầu.</p>`;
     return;
   }
 
-  // 1. Check Basis Offset & Direction Conflict between Exchange Spot and Acepyr Delayed Price
   const refOpen=state.prevCloseBoundary||state.openBoundary;
   let basis=0,effSpot=rawSpot,alerts=[];
   if(refOpen&&Math.abs((refOpen-target)/target)>.00015&&Math.abs((refOpen-target)/target)<.025){
     const rawBasis=refOpen-target;
     if(autoBasis){
       basis=rawBasis;effSpot=rawSpot-basis;
-      alerts.push({cls:'alert-warn',txt:`⚖️ <b>Sàn ${state.activeSource.split(' ')[0]} lệch nhẹ đầu phiên (${basis>=0?'+':''}${basis.toFixed(2)}):</b> Đã tự quy đổi giá sàn về hệ Acepyr còn <b>${fmtP(effSpot)}</b> để tính chuẩn hơn.`});
+      alerts.push({cls:'alert-warn',txt:`⚖️ <b>Đã bù lệch đầu phiên (${basis>=0?'+':''}${basis.toFixed(2)}):</b> Giá quy đổi theo hệ Acepyr còn <b>${fmtP(effSpot)}</b>.`});
     }
   }
 
   const diff=effSpot-target,diffPct=(diff/target)*100;
-  document.getElementById('distDisplay').textContent=`${diff>=0?'▲ Trên mục tiêu +':'▼ Dưới mục tiêu '}${diff.toFixed(effSpot>=100?2:4)} (${diffPct>=0?'+':''}${diffPct.toFixed(2)}%)`;
+  document.getElementById('distDisplay').textContent=`${diff>=0?'▲ +':'▼ '}${diff.toFixed(effSpot>=100?2:4)} (${diffPct>=0?'+':''}${diffPct.toFixed(2)}%)`;
   document.getElementById('distDisplay').className='stat-sub '+(diff>=0?'up':'down');
 
   let acepyrConflict=false;
   const acDistEl=document.getElementById('acepyrDistDisplay');
   if(!isNaN(acepyrTick)&&acepyrTick>0){
     const acDiff=acepyrTick-target;
-    acDistEl.textContent=`${acDiff>=0?'▲ Trên mục tiêu +':'▼ Dưới mục tiêu '}${acDiff.toFixed(acepyrTick>=100?2:4)}`;
+    acDistEl.textContent=`${acDiff>=0?'▲ +':'▼ '}${acDiff.toFixed(acepyrTick>=100?2:4)}`;
     acDistEl.className='stat-sub '+(acDiff>=0?'up':'down');
-    // CRITICAL PROTECTION: If Acepyr's own price and Exchange spot are on OPPOSITE sides of Target!
     if((acepyrTick<target&&effSpot>target)||(acepyrTick>target&&effSpot<target)){
       acepyrConflict=true;
-      alerts.unshift({cls:'alert-danger',txt:`🛑 <b>XUNG ĐỘT HAI NGUỒN GIÁ!</b> Trên Acepyr giá (${fmtP(acepyrTick)}) đang <b>${acepyrTick<target?'DƯỚI':'TRÊN'}</b> mục tiêu (${fmtP(target)}), nhưng sàn ${state.activeSource.split(' ')[0]} lại báo ngược lại (${fmtP(effSpot)})! ${(state.asset.isEq?'Mã cổ phiếu cuối tuần hay bị lệch giữa Perp và Acepyr — ':'')}<b>KHÔNG NÊN VÀO LỆNH!</b>`});
+      alerts.unshift({cls:'alert-danger',txt:`🛑 <b>XUNG ĐỘT HAI NGUỒN GIÁ!</b> Acepyr (${fmtP(acepyrTick)}) đang <b>${acepyrTick<target?'DƯỚI':'TRÊN'}</b> mục tiêu (${fmtP(target)}), còn sàn tham chiếu báo ngược lại (${fmtP(effSpot)}). <b>KHÔNG NÊN VÀO LỆNH!</b>`});
     }
-  }else{
-    acDistEl.textContent='Chưa nhập giá Acepyr';acDistEl.className='stat-sub muted';
-  }
+  }else{acDistEl.textContent='Chưa nhập giá Acepyr';acDistEl.className='stat-sub muted';}
 
   drawSparkline(state.candles5m,target+basis);
 
-  // 2. Probability Model
   const tH=minsLeft/60,sigT=Math.max(1e-6,state.sigma1h*Math.sqrt(tH)),zScore=Math.log(effSpot/target)/sigT,d2=(Math.log(effSpot/target)-.5*state.sigma1h*state.sigma1h*tH)/sigT;
   const pUp=Math.min(.985,Math.max(.015,normCDF(d2)+state.flowBias+macroTilt)),pDown=1-pUp,absZ=Math.abs(zScore);
   const mYes=calcSideMetrics(pUp,yesBid,yesAsk,bankroll),mNo=calcSideMetrics(pDown,noBid,noAsk,bankroll);
   const marketMid=(yesBid+yesAsk)/2,divGap=Math.abs(pUp-marketMid);
   const divBlocked=acepyrConflict||(divGap>=.22&&(state.asset.isEq||Math.abs(basis)>0||minsLeft<=5));
-  if(!acepyrConflict&&divBlocked){
-    alerts.unshift({cls:'alert-danger',txt:`🛑 <b>CẢNH BÁO ĐÁM ĐÔNG ĐANG NGƯỢC CHIỀU!</b> Mô hình tính TĂNG ${(pUp*100).toFixed(0)}%, nhưng sổ lệnh Acepyr lại định giá ~${(marketMid*100).toFixed(0)}%. Rất dễ là do lệch nguồn giá — đứng ngoài giữ tiền!`});
-  }
+  if(!acepyrConflict&&divBlocked)alerts.unshift({cls:'alert-danger',txt:`🛑 <b>NGƯỢC ĐÁM ĐÔNG!</b> Mô hình tính TĂNG ${(pUp*100).toFixed(0)}%, nhưng Acepyr đang bán quanh ~${(marketMid*100).toFixed(0)}%. Dễ là lệch nguồn giá — đứng ngoài!`});
 
   const favoredSide=pUp>=pDown?'YES':'NO',favVN=favoredSide==='YES'?'TĂNG (YES)':'GIẢM (NO)';
-  let action='CHƯA NÊN MUA — KÊ CHỜ GIÁ RẺ',best=favoredSide==='YES'?mYes:mNo,side=null,cls='skip',canEnter=false;
-  if(divBlocked){
-    action='ĐỨNG NGOÀI (NGUỒN GIÁ KHÔNG KHỚP)';
-  }else if(mYes.makerEdge>=mNo.makerEdge&&mYes.makerEdge>=.035){
-    action='NÊN CHỌN: TĂNG (YES)';side='YES';best=mYes;cls='yes';canEnter=true;
-  }else if(mNo.makerEdge>mYes.makerEdge&&mNo.makerEdge>=.035){
-    action='NÊN CHỌN: GIẢM (NO)';side='NO';best=mNo;cls='no';canEnter=true;
-  }else if(absZ<.3){
-    action='ĐỨNG NGOÀI (ĐANG 50/50 KHÓ ĐOÁN)';
-  }
+  let action='CHƯA MUA — KÊ CHỜ GIÁ RẺ',best=favoredSide==='YES'?mYes:mNo,side=null,cls='skip',canEnter=false;
+  if(divBlocked)action='ĐỨNG NGOÀI (NGUỒN KHÔNG KHỚP)';
+  else if(mYes.makerEdge>=mNo.makerEdge&&mYes.makerEdge>=.035){action='NÊN CHỌN: TĂNG (YES)';side='YES';best=mYes;cls='yes';canEnter=true;}
+  else if(mNo.makerEdge>mYes.makerEdge&&mNo.makerEdge>=.035){action='NÊN CHỌN: GIẢM (NO)';side='NO';best=mNo;cls='no';canEnter=true;}
+  else if(absZ<.3)action='ĐỨNG NGOÀI (50/50 KHÓ ĐOÁN)';
 
-  let gradeBadge=divBlocked?'🛑 RỦI RO CAO':(absZ>=1.1&&canEnter?'🔥 KÈO RẤT ĐẸP':(absZ>=.55&&canEnter?'✅ KÈO KHẢ QUAN':(canEnter?'⚠️ KÈO NHẠY CẢM':'⚖️ CHỜ THÊM')));
+  let gradeBadge=divBlocked?'🛑 RỦI RO CAO':(absZ>=1.1&&canEnter?'🔥 KÈO RẤT ĐẸP':(absZ>=.55&&canEnter?'✅ KHẢ QUAN':(canEnter?'⚠️ NHẠY CẢM':'⚖️ CHỜ THÊM')));
   const useTaker=canEnter&&minsLeft<=3.5&&best.takerEdge>=.035;
   const propPrice=canEnter?(useTaker?best.ask:best.makerPrice):best.safeLimitPrice;
-  const propMode=divBlocked?'KHÔNG VÀO':(canEnter?(useTaker?'Mua khớp ngay (Market)':'Đặt chờ Limit (Maker)'):`Đặt Limit chờ giá rẻ`);
+  const propMode=divBlocked?'KHÔNG VÀO':(canEnter?(useTaker?'Mua ngay (Market)':'Đặt Limit (Maker)'):'Đặt Limit chờ giá rẻ');
   const propEV=canEnter?(useTaker?best.takerEV:best.makerEV):best.safeEV;
   const propSize=divBlocked?0:(canEnter?(useTaker?best.takerSizeUSD:best.makerSizeUSD):best.safeSizeUSD);
   state.lastVerdict={asset:state.asset.id,side:side||favoredSide,grade:gradeBadge};
 
-  // Plain-Vietnamese reasons
   const pFav=Math.max(pUp,pDown);
   const whyOutcome=[
-    `<b>Tình hình giá:</b> Sau khi quy đổi, giá sàn (${fmtP(effSpot)}) đang <b>${diff>=0?'cao hơn':'thấp hơn'} mục tiêu ${Math.abs(diffPct).toFixed(2)}%</b> và còn <b>${minsLeft.toFixed(0)} phút</b> nữa đóng cửa.${(!isNaN(acepyrTick)&&acepyrTick>0)?` Trên Acepyr giá đang là <b>${fmtP(acepyrTick)}</b>.`:''}`,
-    `<b>Lực mua/bán trên sàn:</b> Phe mua chủ động chiếm <b>${state.takerBuyPct.toFixed(0)}%</b> (${state.takerBuyPct>=53?'phe mua đang mạnh hơn':(state.takerBuyPct<=47?'phe bán đang xả mạnh hơn':'hai phe cân bằng')}).`,
-    `<b>So với giá bán trên Acepyr:</b> Xác suất cửa <b>${favVN}</b> ước tính đạt <b>${(pFav*100).toFixed(0)}%</b>, trong khi Acepyr đang giao dịch quanh <b>$${best.bid.toFixed(2)} – $${best.ask.toFixed(2)}</b>.`
+    `<b>Tình hình giá:</b> Giá quy đổi (${fmtP(effSpot)}) đang <b>${diff>=0?'cao hơn':'thấp hơn'} mục tiêu ${Math.abs(diffPct).toFixed(2)}%</b> và còn <b>${minsLeft.toFixed(0)} phút</b>.${(!isNaN(acepyrTick)&&acepyrTick>0)?` Acepyr đang hiện <b>${fmtP(acepyrTick)}</b>.`:''}`,
+    `<b>Lực mua/bán:</b> Phe mua chủ động chiếm <b>${state.takerBuyPct.toFixed(0)}%</b> (${state.takerBuyPct>=53?'phe mua mạnh hơn':(state.takerBuyPct<=47?'phe bán mạnh hơn':'cân bằng')}).`,
+    `<b>So giá Acepyr:</b> Cửa <b>${favVN}</b> ước tính thắng <b>${(pFav*100).toFixed(0)}%</b>, giá thị trường ở <b>$${best.bid.toFixed(2)} – $${best.ask.toFixed(2)}</b>.`
   ];
   const whyPrice=divBlocked
-    ?[`Vì hai nguồn giá đang mâu thuẫn nhau (hoặc lệch quá xa đám đông), <b>tuyệt đối không vào tiền</b> để tránh mất tiền oan như các kèo lệch cuối tuần.`]
+    ?[`Hai nguồn giá đang mâu thuẫn (hoặc lệch quá xa đám đông), <b>tuyệt đối không vào tiền</b> để bảo vệ vốn.`]
     :(canEnter
-      ?[
-        useTaker?`Chỉ còn <b>${minsLeft.toFixed(1)} phút</b> nên mua khớp ngay giá <b>$${best.ask.toFixed(2)}</b> để không lỡ kèo.`:`Đặt <b>Limit ở $${best.makerPrice.toFixed(2)}</b> để mua rẻ hơn giá bán ngay ($${best.ask.toFixed(2)}) là <b>$${(best.ask-best.makerPrice).toFixed(2)}</b> và được Acepyr cộng thêm thưởng Limit.`,
-        `Nếu thắng bạn lời <b>+${(propEV*100).toFixed(0)}%</b> trên số vốn bỏ ra. Nếu giá trên Acepyr vượt quá <b>$${best.maxChase.toFixed(2)}</b> thì hủy, không mua đuổi.`
-      ]
-      :[
-        `Ở giá hiện tại ($${best.bid.toFixed(2)}–$${best.ask.toFixed(2)}), phần thưởng quá mỏng so với rủi ro.`,
-        `Nếu vẫn muốn đánh cửa <b>${favVN}</b>, chỉ đặt <b>Limit chờ ở $${best.safeLimitPrice.toFixed(2)}</b> — khớp được giá này mới đảm bảo có lời dài hạn (EV <b>+${(best.safeEV*100).toFixed(0)}%</b>).`
-      ]);
+      ?[useTaker?`Chỉ còn <b>${minsLeft.toFixed(1)} phút</b> nên mua khớp ngay <b>$${best.ask.toFixed(2)}</b>.`:`Đặt <b>Limit $${best.makerPrice.toFixed(2)}</b> để mua rẻ hơn Ask ($${best.ask.toFixed(2)}) là <b>$${(best.ask-best.makerPrice).toFixed(2)}</b> và nhận thêm thưởng Limit.`,
+        `Lãi kỳ vọng <b>+${(propEV*100).toFixed(0)}%</b>. Nếu giá vượt quá <b>$${best.maxChase.toFixed(2)}</b> thì hủy, không mua đuổi.`]
+      :[`Ở giá hiện tại ($${best.bid.toFixed(2)}–$${best.ask.toFixed(2)}), biên lãi quá mỏng.`,
+        `Nếu vẫn đánh cửa <b>${favVN}</b>, chỉ kê <b>Limit chờ ở $${best.safeLimitPrice.toFixed(2)}</b> để giữ EV dương <b>+${(best.safeEV*100).toFixed(0)}%</b>.`]);
 
   const vEl=document.getElementById('verdictLive');vEl.className='verdict-card '+cls;
   vEl.innerHTML=`
@@ -476,16 +506,8 @@ function recompute(){
       <div class="prob-track"><div class="prob-fill" style="width:${(pUp*100).toFixed(1)}%"></div></div>
     </div>
     <div class="action-box">
-      <div>
-        <div class="stat-lbl">GIÁ ĐỀ XUẤT ĐẶT LỆNH</div>
-        <div class="big-price">${divBlocked?'Đứng ngoài':'$'+propPrice.toFixed(2)}</div>
-        <div style="font-size:12px;font-weight:700">${propMode} ${divBlocked?'':`• Trần: $${best.maxChase.toFixed(2)}`}</div>
-      </div>
-      <div style="text-align:right">
-        <div class="stat-lbl">SỐ TIỀN NÊN VÀO</div>
-        <div style="font-size:22px;font-weight:900">$${propSize.toFixed(2)}</div>
-        <div class="stat-sub up">${divBlocked?'Giữ nguyên vốn':'Lãi kỳ vọng: +'+(propEV*100).toFixed(0)+'%'}</div>
-      </div>
+      <div><div class="stat-lbl">GIÁ ĐỀ XUẤT ĐẶT LỆNH</div><div class="big-price">${divBlocked?'Đứng ngoài':'$'+propPrice.toFixed(2)}</div><div style="font-size:11.5px;font-weight:700">${propMode} ${divBlocked?'':`• Trần: $${best.maxChase.toFixed(2)}`}</div></div>
+      <div style="text-align:right"><div class="stat-lbl">SỐ TIỀN NÊN VÀO</div><div style="font-size:20px;font-weight:900">$${propSize.toFixed(2)}</div><div class="stat-sub up">${divBlocked?'Giữ vốn':'Lãi kỳ vọng: +'+(propEV*100).toFixed(0)+'%'}</div></div>
     </div>
     <div class="explain-block"><div class="explain-title">🧠 Tại sao nghiêng về ${favVN}?</div><ul>${whyOutcome.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div class="explain-block"><div class="explain-title">📐 Tại sao đề xuất cách đặt lệnh này?</div><ul>${whyPrice.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
@@ -494,13 +516,12 @@ function recompute(){
     <tr><th>Chỉ số</th><th>TĂNG (YES)</th><th>GIẢM (NO)</th></tr>
     <tr><td>Xác suất mô hình</td><td class="up"><b>${(pUp*100).toFixed(1)}%</b></td><td class="down"><b>${(pDown*100).toFixed(1)}%</b></td></tr>
     <tr><td>Giá Limit tối ưu</td><td>$${mYes.makerPrice.toFixed(2)}</td><td>$${mNo.makerPrice.toFixed(2)}</td></tr>
-    <tr><td>Giá an toàn (+4% Edge)</td><td>$${mYes.safeLimitPrice.toFixed(2)}</td><td>$${mNo.safeLimitPrice.toFixed(2)}</td></tr>
-    <tr><td>Lợi nhuận kỳ vọng (Maker)</td><td class="${mYes.makerEV>=0?'up':'down'}">${(mYes.makerEV*100).toFixed(1)}%</td><td class="${mNo.makerEV>=0?'up':'down'}">${(mNo.makerEV*100).toFixed(1)}%</td></tr>`;
+    <tr><td>Giá an toàn (+4%)</td><td>$${mYes.safeLimitPrice.toFixed(2)}</td><td>$${mNo.safeLimitPrice.toFixed(2)}</td></tr>
+    <tr><td>EV kỳ vọng (Maker)</td><td class="${mYes.makerEV>=0?'up':'down'}">${(mYes.makerEV*100).toFixed(1)}%</td><td class="${mNo.makerEV>=0?'up':'down'}">${(mNo.makerEV*100).toFixed(1)}%</td></tr>`;
 }
 
-// SMART PASTE
 function togglePasteModal(){document.getElementById('pasteModal').classList.toggle('hidden');}
-async function pasteFromClipboard(){try{document.getElementById('rawAcepyrText').value=await navigator.clipboard.readText();parseAcepyrText();}catch(e){alert('Hãy bấm vào ô trống rồi nhấn Ctrl+V để dán.');}}
+async function pasteFromClipboard(){try{document.getElementById('rawAcepyrText').value=await navigator.clipboard.readText();parseAcepyrText();}catch(e){alert('Hãy bấm vào ô trống rồi nhấn Dán thủ công.');}}
 function smartParseNumber(str,refSpot=null){
   if(!str)return NaN;let s=str.trim().replace(/\s+/g,'');const hd=s.includes('.'),hc=s.includes(',');
   if(hd&&hc)s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
@@ -547,13 +568,12 @@ async function parseAcepyrText(){
   if(ob.foundBankroll!==null){document.getElementById('bankrollInput').value=ob.foundBankroll;document.getElementById('evBankroll').value=ob.foundBankroll;saveBankroll();}
   state.manualMins=false;syncWindowTime();
   const parts=[`✅ Đã nạp ${state.asset.id}`];
-  parts.push(ob.foundBid!==null?`Giá Bid/Ask: $${ob.foundBid.toFixed(2)}/$${ob.foundAsk.toFixed(2)}`:`Chưa thấy sổ lệnh Bid/Ask trong đoạn copy (hãy chỉnh nhanh ô bên dưới)`);
+  parts.push(ob.foundBid!==null?`Giá Bid/Ask: $${ob.foundBid.toFixed(2)}/$${ob.foundAsk.toFixed(2)}`:`Chưa thấy sổ lệnh Bid/Ask`);
   if(ob.foundBankroll!==null)parts.push(`Vốn: $${ob.foundBankroll}`);
   const st=document.getElementById('pasteStatus');st.textContent=parts.join(' • ');st.classList.remove('hidden');
   togglePasteModal();recompute();
 }
 
-// EVENT TAB & STATS
 function recomputeEvent(){
   const pTrue=Math.min(.99,Math.max(.01,(parseFloat(document.getElementById('evTrueProb').value)||50)/100)),bid=Math.min(.98,Math.max(.01,parseFloat(document.getElementById('evBid').value)||.5)),ask=Math.min(.99,Math.max(bid,parseFloat(document.getElementById('evAsk').value)||.54)),bankroll=Math.max(1,parseFloat(document.getElementById('evBankroll').value)||50);
   const mYes=calcSideMetrics(pTrue,bid,ask,bankroll),mNo=calcSideMetrics(1-pTrue,+(1-ask).toFixed(2),+(1-bid).toFixed(2),bankroll),fav=pTrue>=.5?'YES':'NO',favVN=fav==='YES'?'TĂNG (YES)':'GIẢM (NO)';
@@ -561,7 +581,7 @@ function recomputeEvent(){
   if(mYes.makerEdge>=mNo.makerEdge&&mYes.makerEdge>=.035){act='NÊN CHỌN: TĂNG (YES)';cls='yes';best=mYes;can=true;}else if(mNo.makerEdge>mYes.makerEdge&&mNo.makerEdge>=.035){act='NÊN CHỌN: GIẢM (NO)';cls='no';best=mNo;can=true;}
   const pF=fav==='YES'?pTrue:(1-pTrue),rP=can?best.makerPrice:best.safeLimitPrice,rE=can?best.makerEV:best.safeEV,rS=can?best.makerSizeUSD:best.safeSizeUSD;
   const el=document.getElementById('verdictEvent');el.className='verdict-card '+cls;
-  el.innerHTML=`<div class="v-top"><div class="v-action">🎯 ${act}</div></div><div class="action-box"><div><div class="stat-lbl">GIÁ ĐỀ XUẤT (${favVN})</div><div class="big-price">$${rP.toFixed(2)}</div><div style="font-size:12px">${can?'Đặt Limit (Maker)':'Chờ giá hồi'} • Trần: $${best.maxChase.toFixed(2)}</div></div><div style="text-align:right"><div class="stat-lbl">TIỀN NÊN VÀO</div><div style="font-size:22px;font-weight:900">$${rS.toFixed(2)}</div><div class="stat-sub up">Lãi kỳ vọng: +${(rE*100).toFixed(0)}%</div></div></div><div class="explain-block"><div class="explain-title">🧠 Giải thích nhanh</div><ul><li>Xác suất cửa <b>${favVN}</b> là <b>${(pF*100).toFixed(0)}%</b>, giá thị trường đang ở <b>$${best.bid.toFixed(2)} – $${best.ask.toFixed(2)}</b>.</li><li>${can?`Đặt Limit ở <b>$${best.makerPrice.toFixed(2)}</b> để mua rẻ hơn Ask và nhận thưởng Maker.`:`Giá hiện tại hơi đắt, chỉ nên kê chờ tại <b>$${best.safeLimitPrice.toFixed(2)}</b>.`}</li></ul></div>`;
+  el.innerHTML=`<div class="v-top"><div class="v-action">🎯 ${act}</div></div><div class="action-box"><div><div class="stat-lbl">GIÁ ĐỀ XUẤT (${favVN})</div><div class="big-price">$${rP.toFixed(2)}</div><div style="font-size:11.5px">${can?'Đặt Limit (Maker)':'Chờ giá hồi'} • Trần: $${best.maxChase.toFixed(2)}</div></div><div style="text-align:right"><div class="stat-lbl">TIỀN NÊN VÀO</div><div style="font-size:20px;font-weight:900">$${rS.toFixed(2)}</div><div class="stat-sub up">Lãi kỳ vọng: +${(rE*100).toFixed(0)}%</div></div></div><div class="explain-block"><div class="explain-title">🧠 Giải thích nhanh</div><ul><li>Xác suất cửa <b>${favVN}</b> là <b>${(pF*100).toFixed(0)}%</b>, giá thị trường ở <b>$${best.bid.toFixed(2)} – $${best.ask.toFixed(2)}</b>.</li><li>${can?`Đặt Limit ở <b>$${best.makerPrice.toFixed(2)}</b> để mua rẻ hơn Ask và nhận thưởng Maker.`:`Giá hiện tại hơi đắt, chỉ nên kê chờ tại <b>$${best.safeLimitPrice.toFixed(2)}</b>.`}</li></ul></div>`;
 }
 
 function getLogs(){try{return JSON.parse(localStorage.getItem('acepyr_logs')||'[]');}catch{return[];}}
@@ -605,7 +625,11 @@ setInterval(()=>{
   if(document.getElementById('autoSyncMins')?.checked&&!state.manualMins){document.getElementById('minsInput').value=b.minsLeft.toFixed(1);recompute();}
   if(r<=1000)setTimeout(()=>refreshAssetData(),1500);
 },1000);
-(function boot(){const s=localStorage.getItem('acepyr_bankroll');if(s){document.getElementById('bankrollInput').value=s;document.getElementById('evBankroll').value=s;}selectAsset(ASSETS[0]);})();
+(function boot(){
+  setUiMode(localStorage.getItem('acepyr_ui_mode')||'auto');
+  const s=localStorage.getItem('acepyr_bankroll');if(s){document.getElementById('bankrollInput').value=s;document.getElementById('evBankroll').value=s;}
+  selectAsset(ASSETS[0]);
+})();
 </script>
 </body>
 </html>
